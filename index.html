@@ -163,26 +163,26 @@
     }
     .slide.active .bar-fg { width: var(--w); }
 
-    /* ==================== SLIDE 1: PORTFOLIO STARK COVER (NO PHOTO) ==================== */
+    /* ==================== SLIDE 1: PORTFOLIO STARK COVER (ORIGINAL LEFT STACK · NO PHOTO) ==================== */
     .cover-grid {
-      flex: 1; padding: 54px 68px 26px;
-      display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center;
+      flex: 1; padding: 64px 86px 36px;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      gap: 20px;
     }
     .cover-mega {
       font-family: 'Anton', sans-serif;
-      font-size: 144px; line-height: 0.86; letter-spacing: -0.01em;
+      font-size: 138px; line-height: 0.92; letter-spacing: 0.01em;
       color: #FFFFFF; text-transform: uppercase;
     }
-    .cover-right {
-      border-left: 1.5px solid #3F3F46; padding-left: 42px;
-      display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    .cover-rule {
+      width: 68px; height: 2px; background: #FFFFFF; margin: 4px 0;
     }
     .cover-kr {
-      font-size: 33px; font-weight: 900; line-height: 1.32; color: #FFFFFF;
+      font-size: 36px; font-weight: 900; line-height: 1.32; color: #FFFFFF;
       letter-spacing: -0.03em;
     }
     .cover-by {
-      font-size: 16px; font-weight: 600; color: #A1A1AA; letter-spacing: 0.04em;
+      font-size: 18px; font-weight: 600; color: #A1A1AA; letter-spacing: 0.04em;
     }
 
     /* ==================== SLIDE 2: DARK HOOK GALLERY (ABOUT US STYLE) ==================== */
@@ -205,20 +205,21 @@
     .h-over.real { background: rgba(20,20,20,0.92); color: #FFF; }
     .h-over.ai { background: rgba(220,38,38,0.90); color: #FFF; }
 
-    /* ==================== SLIDE 3: CONTENTS (EXACT REFERENCE LAYOUT) ==================== */
-    .contents-grid {
-      flex: 1; display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 48px;
-      padding: 36px 58px 18px; min-height: 0;
+    /* ==================== SLIDE 3: CONTENTS (TYPOGRAPHIC · NO IMAGE) ==================== */
+    .toc-list {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
     }
     .toc-row {
-      display: grid; grid-template-columns: 52px 1fr; align-items: baseline; gap: 16px;
-      padding: 18px 6px; border-bottom: 1px solid var(--line-soft);
+      display: grid; grid-template-columns: 64px 1fr auto; align-items: baseline; gap: 20px;
+      padding: 23px 10px; border-bottom: 1px solid var(--line-soft);
       cursor: pointer; transition: background 0.15s;
     }
+    .toc-row:first-child { border-top: 1px solid var(--line-soft); }
     .toc-row:hover { background: var(--paper); }
     .toc-row:last-child { border-bottom: 1.5px solid var(--black); }
-    .toc-num { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--black); }
-    .toc-txt { font-size: 20px; font-weight: 800; color: var(--black); letter-spacing: -0.02em; }
+    .toc-num { font-family: 'Anton', sans-serif; font-size: 28px; color: var(--black); }
+    .toc-txt { font-size: 22px; font-weight: 800; color: var(--black); letter-spacing: -0.02em; }
+    .toc-pg { font-family: 'Anton', sans-serif; font-size: 16px; color: var(--subtle); letter-spacing: 0.05em; }
 
     /* ==================== SLIDE 5: SKILLS VERTICAL HAIRLINE COLUMNS ==================== */
     .vcol-3 {
@@ -277,21 +278,31 @@
     }
     @keyframes badgePulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
 
-    /* ==================== SLIDE 13: EDUCATION. NUMBERED LIST ==================== */
-    .edu-list { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .edu-row {
-      display: grid; grid-template-columns: 56px 170px 1fr 1.15fr; align-items: center; gap: 18px;
-      padding: 18px 0; border-top: 1px solid var(--line-soft);
+    /* ==================== SLIDE 13: UNIFIED 2x2 HURDLE CARDS ==================== */
+    .hurdle-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 16px; min-height: 0;
     }
-    .edu-row:last-child { border-bottom: 1.5px solid var(--black); }
-    .edu-num { font-family: 'Anton', sans-serif; font-size: 32px; color: var(--black); line-height: 1; }
+    .hurdle-card {
+      border: 1.2px solid var(--black); background: #FFF;
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    .hurdle-card.alert { border: 1.8px solid var(--red); background: #FFFDFD; }
+    .hurdle-body {
+      padding: 18px 22px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    }
 
-    /* ==================== SLIDE 14: IF-THEN ROWS ==================== */
+    /* ==================== SLIDE 14: IF-THEN ROWS + IMPACT CARDS ==================== */
     .q-row {
-      display: grid; grid-template-columns: 146px 1fr 18px 1.28fr; align-items: center; gap: 10px;
-      padding: 8px 0; border-bottom: 1px solid var(--line-soft);
+      display: grid; grid-template-columns: 138px 0.92fr 16px 1.28fr; align-items: center; gap: 9px;
+      padding: 7px 0; border-bottom: 1px solid var(--line-soft);
     }
     .q-row:last-child { border-bottom: none; }
+    .impact-card {
+      flex: 1; border: 1.2px solid var(--black); background: #FFF;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .impact-card.dark-card { background: var(--black); color: #FFF; }
 
     /* ==================== Q&A MODAL ==================== */
     .qa-modal-bg {
@@ -339,16 +350,13 @@
     <div id="stage" class="stage">
       <div id="topProg" class="top-prog" style="width:6.6%;"></div>
 
-      <!-- ==================== SLIDE 1: COVER (PORTFOLIO STARK B&W · NO IMAGE) ==================== -->
+      <!-- ==================== SLIDE 1: COVER (ORIGINAL LEFT STACK · CURRENT DARK LAYOUT) ==================== -->
       <section class="slide dark active" data-slide="1">
         <div class="cover-grid">
-          <div class="anim d1">
-            <div class="cover-mega">REAL<br/>OR<br/>AI?</div>
-          </div>
-          <div class="cover-right anim d2">
-            <div class="cover-kr">AI 패션 모델,<br/>의류 구매에 영향을 미칠까?</div>
-            <div class="cover-by">의류학과 박나리</div>
-          </div>
+          <div class="cover-mega anim d1">REAL OR AI?</div>
+          <div class="cover-kr anim d2">AI 패션 모델, 의류 구매에 영향을 미칠까?</div>
+          <div class="cover-rule anim d3"></div>
+          <div class="cover-by anim d3">의류학과 박나리</div>
         </div>
         <div class="p-foot"><span>UNDERSTANDING DATA LITERACY</span></div>
       </section>
@@ -443,22 +451,23 @@
         <div class="p-foot"><span>UNDERSTANDING DATA LITERACY</span></div>
       </section>
 
-      <!-- ==================== SLIDE 3: CONTENTS. (EXACT PORTFOLIO CONTENTS LAYOUT) ==================== -->
+      <!-- ==================== SLIDE 3: CONTENTS. (CLEAN TYPOGRAPHY · NO IMAGE) ==================== -->
       <section class="slide" data-slide="3">
-        <div class="contents-grid">
-          <div style="display:flex;flex-direction:column;gap:16px;min-height:0;" class="anim d1">
-            <div class="p-title" style="font-size:66px;line-height:0.9;">CONTENTS.</div>
-            <div style="flex:1;min-height:0;overflow:hidden;border:1.5px solid var(--black);">
-              <img src="assets/cards/q2_ai_matte.jpg" alt="Editorial Lookbook" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;" />
+        <div class="p-pad">
+          <div class="p-head anim d1">
+            <div>
+              <div class="p-title">CONTENTS.</div>
+              <div class="p-kicker">발표 목차 — 문제 제기부터 자체 A/B 검증, 해결 방안까지</div>
             </div>
+            <span class="ed-tag">5 SECTIONS</span>
           </div>
 
-          <div style="display:flex;flex-direction:column;justify-content:center;" class="anim d2">
-            <div class="toc-row" onclick="goSlide(3)"><span class="toc-num">01.</span><span class="toc-txt">주제 선정 배경 · 국내외 쇼핑몰 AI 모델 사례</span></div>
-            <div class="toc-row" onclick="goSlide(4)"><span class="toc-num">02.</span><span class="toc-txt">데이터 수집 계획 및 3가지 질문</span></div>
-            <div class="toc-row" onclick="goSlide(5)"><span class="toc-num">03.</span><span class="toc-txt">사전 데이터 탐색 (Kaggle 23,486건 리뷰)</span></div>
-            <div class="toc-row" onclick="goSlide(7)"><span class="toc-num">04.</span><span class="toc-txt">자체 웹 설문 및 A/B 테스트 결과</span></div>
-            <div class="toc-row" onclick="goSlide(12)"><span class="toc-num">05.</span><span class="toc-txt">극복한 4가지 단점 · 문제별 해결 방안 · 참고자료</span></div>
+          <div class="toc-list anim d2">
+            <div class="toc-row" onclick="goSlide(3)"><span class="toc-num">01.</span><span class="toc-txt">주제 선정 배경 · 국내외 쇼핑몰 AI 모델 사례</span><span class="toc-pg">SLIDE 04</span></div>
+            <div class="toc-row" onclick="goSlide(4)"><span class="toc-num">02.</span><span class="toc-txt">데이터 수집 계획 및 3가지 질문</span><span class="toc-pg">SLIDE 05</span></div>
+            <div class="toc-row" onclick="goSlide(5)"><span class="toc-num">03.</span><span class="toc-txt">사전 데이터 탐색 (Kaggle 23,486건 리뷰)</span><span class="toc-pg">SLIDE 06–07</span></div>
+            <div class="toc-row" onclick="goSlide(7)"><span class="toc-num">04.</span><span class="toc-txt">자체 웹 설문 및 A/B 테스트 결과</span><span class="toc-pg">SLIDE 08–12</span></div>
+            <div class="toc-row" onclick="goSlide(12)"><span class="toc-num">05.</span><span class="toc-txt">극복한 4가지 단점 · 문제별 해결 방안 · 참고자료</span><span class="toc-pg">SLIDE 13–15</span></div>
           </div>
         </div>
         <div class="p-foot"><span>UNDERSTANDING DATA LITERACY</span></div>
@@ -672,7 +681,7 @@
               <div class="p-kicker">03 · 상관분석 결과 — 실제 쇼핑몰에서도 ‘원단·사진 불신’이 추천률을 크게 떨어뜨림</div>
             </div>
             <div class="p-lead">
-              사진·원단 불신 시 추천률 <span style="color:var(--red);">85% → 57.8% (-27.2%p)</span><br/>
+              사진·원단 불신 시 추천률 <span style="color:#2563EB;">85% → 57.8% (-27.2%p)</span><br/>
               <span style="color:var(--muted);font-weight:500;">스웨터(질감 소재) 원단 불만은 재킷의 2.8배</span>
             </div>
           </div>
@@ -691,7 +700,7 @@
               <div style="font-size:13.5px;color:#1F2937;margin-top:7px;line-height:1.5;"><b>가설 1:</b> ‘AI 표기’ 시 원단 불신↑·구매신뢰↓.<br/><b>가설 2:</b> 질감 소재(스웨이드·모헤어) 타격 집중.</div>
             </div>
             <div style="padding:11px 16px;background:var(--paper);">
-              <span class="ed-tag red" style="font-size:11.5px;">극복한 단점 · 상관 → A/B</span>
+              <span class="ed-tag" style="font-size:11.5px;background:#2563EB;">극복한 단점 · 상관 → A/B</span>
               <div style="font-size:13.2px;color:#141414;margin-top:7px;line-height:1.5;">Kaggle은 해외 리뷰이자 상관관계일 뿐 → <b>한국 20대 자체 웹 A/B 실험으로 직접 극복!</b></div>
             </div>
           </div>
@@ -1055,117 +1064,166 @@
         <div class="p-foot"><span>UNDERSTANDING DATA LITERACY</span></div>
       </section>
 
-      <!-- ==================== SLIDE 13: 4 HURDLES (EXACT EDUCATION. NUMBERED LIST + SUPER EASY ITEM 4!) ==================== -->
+      <!-- ==================== SLIDE 13: 4 HURDLES (UNIFIED HEADER + 2x2 EDITORIAL CARDS) ==================== -->
       <section class="slide" data-slide="13">
         <div class="p-pad">
-          <div style="text-align:center;margin-bottom:16px;flex-shrink:0;" class="anim d1">
-            <div class="p-title" style="font-size:52px;">4 HURDLES WE OVERCAME.</div>
-            <div class="p-kicker">05 · 분석 과정에서 발견하고 이 프로젝트 안에서 직접 해결한 4가지 단점</div>
+          <div class="p-head anim d1">
+            <div>
+              <div class="p-title">4 HURDLES.</div>
+              <div class="p-kicker">05 · 분석 과정에서 발견하고 이 프로젝트 안에서 직접 해결한 4가지 단점</div>
+            </div>
+            <span class="ed-tag">4 / 4 DIRECTLY SOLVED</span>
           </div>
 
-          <div class="edu-list anim d2">
-            <div class="edu-row">
-              <div class="edu-num">1.</div>
-              <div><div style="font-size:14px;font-weight:900;">사전 데이터 한계</div><div style="font-size:11px;color:var(--muted);">Kaggle 리뷰</div></div>
-              <div style="font-size:13px;color:var(--muted);line-height:1.5;">해외 리뷰 중심이라 한국 20대와 ‘AI 표기가 직접 원인인지’ 인과관계를 증명할 수 없었음.</div>
-              <div style="font-size:13px;color:var(--black);line-height:1.5;border-left:2.5px solid var(--black);padding-left:14px;"><b>직접 극복:</b> 한국 20대 대상 자체 웹 A/B 실험을 직접 제작·수집해 인과관계(p&lt;0.05) 증명.</div>
+          <div class="hurdle-grid anim d2">
+            <div class="hurdle-card">
+              <div class="col-head-bar">
+                <span>01 · 사전 데이터 한계</span>
+                <span style="font-size:11px;color:#D4D4D8;">Kaggle 리뷰</span>
+              </div>
+              <div class="hurdle-body">
+                <div style="font-size:14.5px;color:var(--muted);line-height:1.6;">
+                  <b style="color:var(--black);">문제:</b> 해외 리뷰 중심이라 한국 20대와 ‘AI 표기가 직접 원인인지’ 인과관계를 증명할 수 없었음.
+                </div>
+                <div style="background:var(--paper);border-left:3.5px solid var(--black);padding:12px 15px;font-size:14.5px;color:var(--black);line-height:1.58;">
+                  <b>직접 극복:</b> 한국 20대 대상 자체 웹 A/B 실험을 직접 제작·수집해 인과관계(p&lt;0.05) 증명.
+                </div>
+              </div>
             </div>
 
-            <div class="edu-row">
-              <div class="edu-num">2.</div>
-              <div><div style="font-size:14px;font-weight:900;">화질 차이 · 중복</div><div style="font-size:11px;color:var(--muted);">초기 설계 보완</div></div>
-              <div style="font-size:13px;color:var(--muted);line-height:1.5;">초기 실사 화질이 낮아 화질만 보고 정답을 맞힐 위험과 중복 클릭 조작 우려가 존재했음.</div>
-              <div style="font-size:13px;color:var(--black);line-height:1.5;border-left:2.5px solid var(--black);padding-left:14px;"><b>직접 극복:</b> 고화질 원본 확보 후 10장 전부 <b>768×768 동일 화질 보정</b> + DB <code>UNIQUE</code> 중복 차단.</div>
+            <div class="hurdle-card">
+              <div class="col-head-bar">
+                <span>02 · 화질 차이 · 중복 응답</span>
+                <span style="font-size:11px;color:#D4D4D8;">초기 설계 보완</span>
+              </div>
+              <div class="hurdle-body">
+                <div style="font-size:14.5px;color:var(--muted);line-height:1.6;">
+                  <b style="color:var(--black);">문제:</b> 초기 실사 화질이 낮아 화질만 보고 정답을 맞힐 위험과 중복 클릭 조작 우려가 존재했음.
+                </div>
+                <div style="background:var(--paper);border-left:3.5px solid var(--black);padding:12px 15px;font-size:14.5px;color:var(--black);line-height:1.58;">
+                  <b>직접 극복:</b> 고화질 원본 확보 후 10장 전부 <b>768×768 동일 화질 보정</b> + DB <code>UNIQUE</code> 중복 차단.
+                </div>
+              </div>
             </div>
 
-            <div class="edu-row">
-              <div class="edu-num">3.</div>
-              <div><div style="font-size:14px;font-weight:900;">극단값 착시</div><div style="font-size:11px;color:var(--muted);">Z vs IQR 비교</div></div>
-              <div style="font-size:13px;color:var(--muted);line-height:1.5;">746.5초 걸린 1명이 평균을 끌어올려, Z-score만 쓰면 지연자 4명을 놓치는 착시 발생.</div>
-              <div style="font-size:13px;color:var(--black);line-height:1.5;border-left:2.5px solid var(--black);padding-left:14px;"><b>직접 극복:</b> <b>IQR 기준 교차 확인 + 5명 제외 재검증(N=40)</b>에서도 원단 불신(+15.0%p) 일관 확인.</div>
+            <div class="hurdle-card">
+              <div class="col-head-bar">
+                <span>03 · 극단값 착시</span>
+                <span style="font-size:11px;color:#D4D4D8;">Z vs IQR 비교</span>
+              </div>
+              <div class="hurdle-body">
+                <div style="font-size:14.5px;color:var(--muted);line-height:1.6;">
+                  <b style="color:var(--black);">문제:</b> 746.5초 걸린 1명이 평균을 끌어올려, Z-score만 쓰면 지연자 4명을 놓치는 착시 발생.
+                </div>
+                <div style="background:var(--paper);border-left:3.5px solid var(--black);padding:12px 15px;font-size:14.5px;color:var(--black);line-height:1.58;">
+                  <b>직접 극복:</b> <b>IQR 기준 교차 확인 + 5명 제외 재검증(N=40)</b>에서도 원단 불신(+15.0%p) 일관 확인.
+                </div>
+              </div>
             </div>
 
-            <div class="edu-row" style="background:var(--red-soft);padding-left:10px;padding-right:10px;">
-              <div class="edu-num" style="color:var(--red);">4.</div>
-              <div><div style="font-size:14px;font-weight:900;color:var(--red);">1인 4벌 반복 응답</div><div style="font-size:11px;color:var(--red);">180건 → 45명</div></div>
-              <div style="font-size:13px;color:#27272A;line-height:1.5;">45명이 옷 4벌씩 답해 180건이 됐는데, <b>원래 의심이 많은 1명의 의견이 4번 겹쳐</b> 결과가 과장될 수 있었음.</div>
-              <div style="font-size:13px;color:var(--black);line-height:1.5;border-left:2.5px solid var(--red);padding-left:14px;"><b>직접 극복:</b> 같은 사람 응답을 평균으로 묶어 <b>‘딱 45명(1인 1표)’ 기준으로 다시 검정(t-검정)</b>해도 유의(p=0.0380) 통과!</div>
+            <div class="hurdle-card alert">
+              <div class="col-head-bar red">
+                <span>04 · 1인 4벌 반복 응답</span>
+                <span class="ed-tag inv" style="font-size:10px;padding:2px 8px;">180건 → 45명</span>
+              </div>
+              <div class="hurdle-body">
+                <div style="font-size:14.5px;color:#27272A;line-height:1.6;">
+                  <b style="color:var(--red);">문제:</b> 45명이 옷 4벌씩 답해 180건이 됐는데, <b>원래 의심이 많은 1명의 의견이 4번 겹쳐</b> 결과가 과장될 수 있었음.
+                </div>
+                <div style="background:var(--red-soft);border-left:3.5px solid var(--red);padding:12px 15px;font-size:14.5px;color:var(--black);line-height:1.58;">
+                  <b>직접 극복:</b> 같은 사람 응답을 평균으로 묶어 <b>‘딱 45명(1인 1표)’ 기준으로 다시 검정(t-검정)</b>해도 유의(p=0.0380) 통과!
+                </div>
+              </div>
             </div>
           </div>
         </div>
         <div class="p-foot"><span>UNDERSTANDING DATA LITERACY</span></div>
       </section>
 
-      <!-- ==================== SLIDE 14: SOLUTIONS & EXPECTED IMPACT (OVERFLOW-LOCKED) ==================== -->
+      <!-- ==================== SLIDE 14: SOLUTIONS (LEFT: SITUATIONS + 2 IMAGES BELOW / RIGHT: 3 IMPACTS) ==================== -->
       <section class="slide" data-slide="14">
-        <div class="p-pad" style="justify-content:space-between;">
-          <div class="p-head anim d1" style="margin-bottom:10px;">
+        <div class="p-pad">
+          <div class="p-head anim d1" style="margin-bottom:12px;">
             <div>
               <div class="p-title">SOLUTIONS.</div>
-              <div class="p-kicker">05 · 문제가 생길 때 이렇게 해결한다 (상황별 대응 전략 &amp; 기대효과)</div>
+              <div class="p-kicker">05 · 문제가 생길 때 이렇게 해결한다 (상황별 대응 전략 · C안 시안 · 기대효과)</div>
             </div>
             <div class="p-lead">
               결론: AI를 숨기지 말고 <span style="color:var(--red);">실물 원단으로 증명</span><br/>
-              <span style="color:var(--muted);font-weight:500;">오른쪽처럼 실물 원단 접사(C안)를 함께 제공</span>
+              <span style="color:var(--muted);font-weight:500;">실물 원단 접사(C안)와 소재별 선택 도입 전략</span>
             </div>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1.45fr 0.85fr;gap:22px;flex:1;min-height:0;overflow:hidden;">
-            <div style="display:flex;flex-direction:column;justify-content:center;min-height:0;">
-              <div class="q-row">
-                <div><span class="ed-tag red">상황 1</span><div style="font-size:11.8px;font-weight:800;margin-top:4px;">AI 표기 후 불신 급증</div></div>
-                <div style="font-size:11.4px;color:var(--muted);">원단 의심 +16.6%p · 구매 -71% 하락 시</div>
-                <div style="font-weight:800;">→</div>
-                <div style="font-size:11.8px;line-height:1.44;"><span class="ed-tag" style="font-size:10px;padding:1.5px 7px;">해결 · C안 원단 접사</span><br/>AI 사진 옆에 <b>실물 원단 클로즈업</b>을 배치해 불신 해소 검증.</div>
+          <div class="anim d2" style="display:grid;grid-template-columns:1.55fr 0.75fr;gap:20px;flex:1;min-height:0;overflow:hidden;">
+            <!-- Left Column: Top 4 Situations + Bottom 2 Macro Images -->
+            <div style="display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;">
+              <div style="border-top:1.5px solid var(--black);border-bottom:1.5px solid var(--black);flex-shrink:0;">
+                <div class="q-row">
+                  <div><span class="ed-tag red">상황 1</span><div style="font-size:11.5px;font-weight:800;margin-top:3px;">AI 표기 후 불신 급증</div></div>
+                  <div style="font-size:11.2px;color:var(--muted);">원단 의심 +16.6%p · 구매 -71% 하락 시</div>
+                  <div style="font-weight:800;">→</div>
+                  <div style="font-size:11.6px;line-height:1.42;"><span class="ed-tag" style="font-size:9.8px;padding:1.5px 7px;">해결 · C안 원단 접사</span><br/>AI 사진 옆에 <b>실물 원단 클로즈업</b>을 배치해 불신 해소.</div>
+                </div>
+
+                <div class="q-row">
+                  <div><span class="ed-tag red">상황 2</span><div style="font-size:11.5px;font-weight:800;margin-top:3px;">질감 소재 구매 붕괴</div></div>
+                  <div style="font-size:11.2px;color:var(--muted);">스웨이드·모헤어 신뢰 2.2% 급락 시</div>
+                  <div style="font-weight:800;">→</div>
+                  <div style="font-size:11.6px;line-height:1.42;"><span class="ed-tag" style="font-size:9.8px;padding:1.5px 7px;">해결 · 소재별 나눠 쓰기</span><br/><b>패딩·울</b>만 AI 절감 / <b>스웨이드·니트</b>는 실사·3초 영상 필수.</div>
+                </div>
+
+                <div class="q-row">
+                  <div><span class="ed-tag out">상황 3</span><div style="font-size:11.5px;font-weight:800;margin-top:3px;">AI 미표기 시 오인 반품</div></div>
+                  <div style="font-size:11.2px;color:var(--muted);">실물 괴리로 반품비·불만 리뷰 증가 시</div>
+                  <div style="font-weight:800;">→</div>
+                  <div style="font-size:11.6px;line-height:1.42;"><span class="ed-tag" style="font-size:9.8px;padding:1.5px 7px;">해결 · 혼용률·실측 강조</span><br/>투명 표기 + <b>혼용률·두께·비침 표</b> 상단 배치로 반품 예방.</div>
+                </div>
+
+                <div class="q-row">
+                  <div><span class="ed-tag out">상황 4</span><div style="font-size:11.5px;font-weight:800;margin-top:3px;">이탈 28.8% · 공유 2.2%</div></div>
+                  <div style="font-size:11.2px;color:var(--muted);">첫 화면 이탈과 낮은 공유율 지속 시</div>
+                  <div style="font-weight:800;">→</div>
+                  <div style="font-size:11.6px;line-height:1.42;"><span class="ed-tag" style="font-size:9.8px;padding:1.5px 7px;">해결 · 즉시 체험·비교 카드</span><br/>첫 화면 1문제 바로 풀기 + <b>‘상위 % 감별사’ 공유 카드</b> 확산.</div>
+                </div>
               </div>
 
-              <div class="q-row">
-                <div><span class="ed-tag red">상황 2</span><div style="font-size:11.8px;font-weight:800;margin-top:4px;">질감 소재 구매 붕괴</div></div>
-                <div style="font-size:11.4px;color:var(--muted);">스웨이드·모헤어 신뢰 2.2% 급락 시</div>
-                <div style="font-weight:800;">→</div>
-                <div style="font-size:11.8px;line-height:1.44;"><span class="ed-tag" style="font-size:10px;padding:1.5px 7px;">해결 · 소재별 나눠 쓰기</span><br/><b>패딩·울</b>만 AI 비용 절감 / <b>스웨이드·니트</b>는 실사·3초 영상 필수.</div>
-              </div>
-
-              <div class="q-row">
-                <div><span class="ed-tag out">상황 3</span><div style="font-size:11.8px;font-weight:800;margin-top:4px;">AI 미표기 시 오인 반품</div></div>
-                <div style="font-size:11.4px;color:var(--muted);">실물 괴리로 반품비·불만 리뷰 증가 시</div>
-                <div style="font-weight:800;">→</div>
-                <div style="font-size:11.8px;line-height:1.44;"><span class="ed-tag" style="font-size:10px;padding:1.5px 7px;">해결 · 혼용률·실측 강조</span><br/>투명 표기 + <b>혼용률·두께·비침 표</b> 상단 배치로 반품 예방.</div>
-              </div>
-
-              <div class="q-row">
-                <div><span class="ed-tag out">상황 4</span><div style="font-size:11.8px;font-weight:800;margin-top:4px;">이탈 28.8% · 공유 2.2%</div></div>
-                <div style="font-size:11.4px;color:var(--muted);">첫 화면 이탈과 낮은 공유율 지속 시</div>
-                <div style="font-weight:800;">→</div>
-                <div style="font-size:11.8px;line-height:1.44;"><span class="ed-tag" style="font-size:10px;padding:1.5px 7px;">해결 · 즉시 체험·비교 카드</span><br/>첫 화면 1문제 바로 풀기 + <b>‘상위 % 감별사’ 공유 카드</b> 확산.</div>
+              <!-- Bottom 2 Macro Images Side-by-Side -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;overflow:hidden;">
+                <div style="position:relative;min-height:0;overflow:hidden;border:1.2px solid var(--black);">
+                  <img src="assets/macro_suede_shearling.jpg" alt="스웨이드 접사" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                  <span class="ed-tag" style="position:absolute;bottom:8px;left:8px;font-size:10px;padding:3px 8px;">C안 실물 접사 · 스웨이드/시어링</span>
+                </div>
+                <div style="position:relative;min-height:0;overflow:hidden;border:1.2px solid var(--black);">
+                  <img src="assets/macro_mohair_knit.jpg" alt="모헤어 접사" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                  <span class="ed-tag" style="position:absolute;bottom:8px;left:8px;font-size:10px;padding:3px 8px;">C안 실물 접사 · 모헤어 기모 밀도</span>
+                </div>
               </div>
             </div>
 
-            <div style="display:grid;grid-template-rows:auto 1fr 1fr;gap:8px;min-height:0;height:100%;overflow:hidden;">
-              <div><span class="ed-tag">C안 시안 · 실물 원단 클로즈업 병치</span></div>
-              <div style="position:relative;min-height:0;overflow:hidden;border:1.2px solid var(--black);">
-                <img src="assets/macro_suede_shearling.jpg" alt="스웨이드 접사" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                <span class="ed-tag" style="position:absolute;bottom:7px;left:7px;font-size:10px;padding:3px 8px;">실물 접사 · 스웨이드/시어링</span>
+            <!-- Right Column: 3 Expected Impacts Stacked Vertically -->
+            <div style="display:flex;flex-direction:column;gap:12px;min-height:0;">
+              <div class="col-head-bar">
+                <span>기대효과 3가지</span>
+                <span style="font-size:10.5px;color:#D4D4D8;">EXPECTED IMPACT</span>
               </div>
-              <div style="position:relative;min-height:0;overflow:hidden;border:1.2px solid var(--black);">
-                <img src="assets/macro_mohair_knit.jpg" alt="모헤어 접사" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                <span class="ed-tag" style="position:absolute;bottom:7px;left:7px;font-size:10px;padding:3px 8px;">실물 접사 · 모헤어 기모 밀도</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="vcol-3 anim d3" style="margin-top:10px;border-bottom:none;flex-shrink:0;">
-            <div style="padding:8px 14px;">
-              <div style="font-size:11.5px;font-weight:900;">01 · 소비자 효과</div>
-              <div style="font-size:11.5px;color:#374151;margin-top:2px;">투명 표기 + 실물 접사로 <b>원단 실패·반품 감소</b>.</div>
-            </div>
-            <div style="padding:8px 14px;">
-              <div style="font-size:11.5px;font-weight:900;">02 · 쇼핑몰 효과</div>
-              <div style="font-size:11.5px;color:#374151;margin-top:2px;">소재별 선택 도입으로 <b>촬영비 절감 &amp; 전환 방어</b>.</div>
-            </div>
-            <div style="padding:8px 14px;">
-              <div style="font-size:11.5px;font-weight:900;">03 · 패션 산업 효과</div>
-              <div style="font-size:11.5px;color:#374151;margin-top:2px;">불필요한 <b>반품 택배·의류 폐기 감소</b> 기여.</div>
+              <div class="impact-card">
+                <div><span class="ed-tag">01 · 소비자 효과</span></div>
+                <div style="font-size:15px;font-weight:900;margin-top:3px;">원단 실패 · 반품 스트레스 감소</div>
+                <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">투명한 AI 표기와 실물 원단 접사 병치로 사진과 실물 간 오해를 사전에 차단.</div>
+              </div>
+
+              <div class="impact-card dark-card">
+                <div><span class="ed-tag inv">02 · 쇼핑몰 효과</span></div>
+                <div style="font-size:15px;font-weight:900;color:#FFF;margin-top:3px;">촬영비 절감 &amp; 전환율 동시 방어</div>
+                <div style="font-size:12.5px;color:#D4D4D8;line-height:1.55;">패딩·울은 AI로 제작비를 절감하고, 질감 민감 소재는 실사 집중으로 구매 신뢰 유지.</div>
+              </div>
+
+              <div class="impact-card">
+                <div><span class="ed-tag out">03 · 패션 산업 효과</span></div>
+                <div style="font-size:15px;font-weight:900;margin-top:3px;">불필요한 반품 택배 · 의류 폐기 축소</div>
+                <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">원단 오인으로 인한 단순 변심 반품 물류비와 폐기 의류 감소에 기여.</div>
+              </div>
             </div>
           </div>
         </div>
