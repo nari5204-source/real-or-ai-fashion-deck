@@ -3,52 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REAL OR AI? — Kaggle 2.3만 건 EDA × AI 패션 모델 A/B 실증 연구</title>
+  <title>Real or AI? — AI 패션 모델 판별력 &amp; 표기 투명성 A/B 실증 연구</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #0A0A0A;
-      --paper: #F4F4F2;
+      --charcoal: #232323;
+      --charcoal-soft: #333333;
       --white: #FFFFFF;
-      --fog: #E5E7EA;
-      --fog-dark: #D4D7DC;
-      --gray-ghost: #A3A6AC;
-      --gray-mid: #6B7280;
-      --gray-dark: #27272A;
-      --line: #18181B;
-      --line-soft: #D4D4D0;
+      --paper: #FAFAFA;
+      --ink: #1F1F1F;
+      --muted: #6B7280;
+      --subtle: #9CA3AF;
+      --line: #232323;
+      --line-soft: #E5E7EB;
+      --lime: #C8F550;
+      --lime-dark: #4D7C0F;
       --red: #DC2626;
-      --red-soft: #FEE2E2;
+      --red-soft: #FEF2F2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #141414;
-      color: var(--black);
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1A1A1A;
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
-    }
-    .disp {
-      font-family: 'Oswald', 'Noto Sans KR', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
     }
 
     /* Viewport & 16:9 Stage */
     .viewport {
       width: 100vw; height: 100vh;
       display: flex; align-items: center; justify-content: center;
-      background: #1C1C1E;
+      background: #2C2C2C;
       position: relative;
     }
     .stage {
       width: 1280px; height: 720px;
       position: relative;
-      background: var(--paper);
-      box-shadow: 0 32px 90px rgba(0,0,0,0.6);
+      background: var(--white);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
       overflow: hidden;
       transform-origin: center center;
     }
@@ -57,11 +53,11 @@
     .slide {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
-      background: var(--paper);
-      color: var(--black);
+      background: var(--white);
+      color: var(--ink);
       opacity: 0; pointer-events: none;
-      transform: translateY(14px);
-      transition: opacity 0.44s cubic-bezier(.22,1,.36,1), transform 0.48s cubic-bezier(.22,1,.36,1);
+      transform: translateY(12px);
+      transition: opacity 0.42s cubic-bezier(.22,1,.36,1), transform 0.45s cubic-bezier(.22,1,.36,1);
     }
     .slide.active {
       opacity: 1; pointer-events: auto;
@@ -69,290 +65,240 @@
       z-index: 2;
     }
     .slide.dark {
-      background: var(--black);
+      background: var(--charcoal);
       color: var(--white);
     }
 
     /* Staggered Entrance */
     .slide .anim {
-      opacity: 0; transform: translateY(15px);
-      transition: opacity 0.5s cubic-bezier(.22,1,.36,1), transform 0.5s cubic-bezier(.22,1,.36,1);
+      opacity: 0; transform: translateY(13px);
+      transition: opacity 0.48s cubic-bezier(.22,1,.36,1), transform 0.48s cubic-bezier(.22,1,.36,1);
     }
     .slide.active .anim { opacity: 1; transform: translateY(0); }
-    .slide.active .anim.d1 { transition-delay: 0.06s; }
-    .slide.active .anim.d2 { transition-delay: 0.14s; }
-    .slide.active .anim.d3 { transition-delay: 0.22s; }
-    .slide.active .anim.d4 { transition-delay: 0.30s; }
+    .slide.active .anim.d1 { transition-delay: 0.05s; }
+    .slide.active .anim.d2 { transition-delay: 0.12s; }
+    .slide.active .anim.d3 { transition-delay: 0.20s; }
+    .slide.active .anim.d4 { transition-delay: 0.28s; }
 
-    /* Architectural Perimeter Micro-Frame */
-    .edge-top {
-      height: 34px; padding: 0 44px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line-soft);
-      font-size: 9.5px; font-weight: 700; letter-spacing: 0.15em; color: var(--gray-mid);
-      flex-shrink: 0;
-    }
-    .slide.dark .edge-top { border-bottom-color: #262626; color: #71717A; }
-    .edge-bottom {
-      height: 30px; padding: 0 44px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid var(--line-soft);
-      font-size: 9px; font-weight: 700; letter-spacing: 0.16em; color: var(--gray-mid);
-      flex-shrink: 0;
-    }
-    .slide.dark .edge-bottom { border-top-color: #262626; color: #71717A; }
-    .edge-right-vert {
-      position: absolute; right: 11px; top: 50%; transform: translateY(-50%) rotate(90deg);
-      font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; color: var(--gray-ghost);
-      pointer-events: none; z-index: 4;
-    }
-    .slide.dark .edge-right-vert { color: #52525B; }
-
-    .slash-icon { width: 54px; height: 44px; flex-shrink: 0; }
-
-    /* Layered Overlapping Display Title */
-    .overlap-title { position: relative; display: inline-block; line-height: 0.94; }
-    .overlap-title .top-w {
-      font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700;
-      color: var(--black); letter-spacing: -0.01em;
-    }
-    .slide.dark .overlap-title .top-w { color: var(--white); }
-    .overlap-title .bot-w {
-      font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700;
-      color: var(--gray-ghost); letter-spacing: -0.01em; margin-left: 9px;
-    }
-    .slide.dark .overlap-title .bot-w { color: #6B7280; }
-
-    .body-pad {
-      flex: 1; padding: 18px 44px 16px;
+    /* ==================== MAISON DU VALLON SIGNATURES ==================== */
+    .v-pad {
+      flex: 1; padding: 38px 64px 18px;
       display: flex; flex-direction: column;
       min-height: 0; overflow: hidden;
     }
-    .head-row {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-bottom: 12px; gap: 16px;
-    }
-    .kr-lead {
-      font-size: 15.5px; font-weight: 800; color: var(--black); margin-top: 5px;
-      letter-spacing: -0.02em;
-    }
-    .slide.dark .kr-lead { color: #E4E4E7; }
-
-    /* Numbered Circle Badge */
-    .num-dot {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--black); color: var(--white);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: 'Oswald', sans-serif; font-size: 13.5px; font-weight: 700;
+    .v-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--charcoal);
       flex-shrink: 0;
     }
-    .slide.dark .num-dot { background: var(--white); color: var(--black); }
-    .num-dot.red { background: var(--red); color: var(--white); }
+    .v-title-wrap { max-width: 78%; }
+    .v-title {
+      font-size: 32px; font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.03em; color: var(--charcoal);
+    }
+    .v-kicker {
+      font-size: 11px; font-weight: 600; color: var(--subtle);
+      margin-top: 5px; letter-spacing: 0.02em;
+    }
+    .v-lead {
+      font-size: 13.5px; font-weight: 700; color: var(--charcoal);
+      text-align: right; max-width: 44%; line-height: 1.4;
+    }
 
-    /* Outlined Box */
-    .mono-box {
-      border: 1.2px solid var(--black); background: var(--white);
-      padding: 13px 16px;
-    }
-    .mono-box.soft { border-color: var(--line-soft); background: var(--white); }
-    .mono-box.fog { border: none; background: var(--fog); }
-    .slide.dark .mono-box {
-      border-color: #3F3F46; background: #141416; color: var(--white);
-    }
-
-    /* Stage Risk Micro-Banner (Consistent Weakness Thinking) */
-    .risk-strip {
-      margin-top: 9px; padding: 7px 13px;
-      border-left: 3px solid var(--red); background: #FFFFFF;
-      border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
-      font-size: 11px; color: var(--gray-dark); line-height: 1.4;
-      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-    }
-    .slide.dark .risk-strip {
-      background: #141416; border-color: #27272A; border-left-color: var(--red); color: #D4D4D8;
-    }
-    .risk-strip b { color: var(--red); white-space: nowrap; }
-
-    /* Animated Bars */
-    .bar-track { width: 100%; height: 8px; background: var(--fog-dark); overflow: hidden; }
-    .slide.dark .bar-track { background: #27272A; }
-    .bar-fill {
-      height: 100%; width: 0%; background: var(--black);
-      transition: width 1.05s cubic-bezier(.22,1,.36,1) 0.22s;
-    }
-    .slide.dark .bar-fill { background: var(--white); }
-    .slide.active .bar-fill { width: var(--w); }
-
-    .tag-chip {
-      display: inline-block; padding: 4px 10px;
-      border: 1px solid var(--black); font-size: 10.5px; font-weight: 800;
-      letter-spacing: 0.04em; background: var(--white); color: var(--black);
+    /* Signature Electric Lime Highlighter Tag */
+    .lime {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--charcoal);
+      font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 2px 8px; line-height: 1.45;
       white-space: nowrap;
     }
-    .tag-chip.blk { background: var(--black); color: var(--white); }
-    .tag-chip.red { background: var(--red); border-color: var(--red); color: var(--white); }
-    .slide.dark .tag-chip { background: transparent; border-color: #52525B; color: #E4E4E7; }
-    .slide.dark .tag-chip.red { background: var(--red); border-color: var(--red); color: #FFF; }
+    .lime.pill { border-radius: 999px; padding: 2px 10px; }
+    .char-pill {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--white);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 12px; border-radius: 3px;
+      white-space: nowrap;
+    }
+    .red-tag {
+      display: inline-block;
+      background: var(--red); color: var(--white);
+      font-size: 10.5px; font-weight: 800;
+      padding: 2px 8px; white-space: nowrap;
+    }
 
-    /* ==================== SLIDE 1: COVER ==================== */
-    .cover-grid {
-      flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px;
-      padding: 24px 44px 22px; align-items: stretch; min-height: 0;
+    /* Signature Bottom Running Hairline Footer */
+    .v-foot {
+      height: 36px; margin: 0 64px;
+      border-top: 1px solid #4B5563;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--muted); text-transform: uppercase;
+      flex-shrink: 0;
     }
-    .cover-photo-frame {
-      position: relative; border: 1px solid #3F3F46; overflow: hidden; background: #141416;
+    .slide.dark .v-foot { border-top-color: #525252; color: #9CA3AF; }
+
+    /* Stage Risk Micro-Note (Vallon Clean Style) */
+    .risk-note {
+      margin-top: 10px; padding: 8px 12px;
+      background: #F9FAFB; border-left: 3px solid var(--charcoal);
+      font-size: 11px; color: #374151; line-height: 1.45;
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
     }
-    .cover-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cover-kpis {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      border-top: 1px solid #27272A; padding-top: 14px;
+
+    /* Animated Bars */
+    .bar-bg { width: 100%; height: 8px; background: #EAECEF; overflow: hidden; }
+    .bar-fg {
+      height: 100%; width: 0%; background: var(--charcoal);
+      transition: width 1s cubic-bezier(.22,1,.36,1) 0.22s;
     }
-    .ck-val { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 700; color: #FFF; line-height: 1; }
-    .ck-lbl { font-size: 11px; color: #A1A1AA; margin-top: 5px; font-weight: 600; }
+    .slide.active .bar-fg { width: var(--w); }
+
+    /* ==================== SLIDE 1: COVER (NO PHOTO · ARCHITECTURAL LINE ART) ==================== */
+    .cover-body {
+      flex: 1; padding: 54px 72px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .cover-kicker {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+      color: #9CA3AF; text-transform: uppercase;
+    }
+    .cover-title {
+      font-size: 86px; font-weight: 800; line-height: 0.96;
+      letter-spacing: -0.04em; color: #FFFFFF; margin-top: 18px;
+    }
+    .cover-sub {
+      font-size: 19px; font-weight: 400; color: #D1D5DB;
+      margin-top: 22px; letter-spacing: -0.01em; line-height: 1.5;
+    }
+    .cover-meta-row {
+      display: flex; gap: 36px; align-items: flex-end;
+    }
+    .cm-val { font-size: 28px; font-weight: 800; color: #FFFFFF; line-height: 1; }
+    .cm-lbl { font-size: 11px; color: #9CA3AF; margin-top: 5px; font-weight: 500; }
 
     /* ==================== SLIDE 2: HOOK ==================== */
-    .hook-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; min-height: 0; }
+    .hook-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; flex: 1; min-height: 0; }
     .h-card {
-      border: 1px solid #2E2E32; background: #141416;
+      border: 1px solid var(--line-soft); background: var(--white);
       display: flex; flex-direction: column; cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .h-card:hover { transform: translateY(-4px); border-color: #FFFFFF; }
-    .h-img-box { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #1E1E22; }
-    .h-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
-    .h-card:hover .h-img-box img { transform: scale(1.04); }
-    .h-idx {
-      position: absolute; top: 10px; left: 10px;
-      background: #0A0A0A; color: #FFF; border: 1px solid rgba(255,255,255,0.45);
-      font-family: 'Oswald', sans-serif; font-size: 13px; padding: 2px 9px;
-    }
-    .h-overlay {
+    .h-card:hover { transform: translateY(-3px); border-color: var(--charcoal); }
+    .h-img { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #F3F4F6; }
+    .h-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .h-card:hover .h-img img { transform: scale(1.04); }
+    .h-over {
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center; padding: 14px;
-      opacity: 0; transform: scale(0.96); transition: all 0.32s cubic-bezier(.22,1,.36,1);
-      pointer-events: none;
+      opacity: 0; transform: scale(0.96); transition: all 0.3s ease; pointer-events: none;
     }
-    .hook-4.revealed .h-overlay { opacity: 1; transform: scale(1); }
-    .h-overlay.real { background: rgba(10,10,10,0.88); color: #FFF; }
-    .h-overlay.ai { background: rgba(220,38,38,0.88); color: #FFF; }
-    .h-meta { padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .hook-4.revealed .h-over { opacity: 1; transform: scale(1); }
+    .h-over.real { background: rgba(35,35,35,0.9); color: #FFF; }
+    .h-over.ai { background: rgba(220,38,38,0.88); color: #FFF; }
 
-    /* ==================== SLIDE 3: STORYLINE & TIMELINE ==================== */
-    .proc-line {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-      position: relative; margin: 6px 0 14px;
+    /* ==================== SLIDE 3: SECOND OEUVRE TIMELINE ==================== */
+    .gantt-row {
+      display: grid; grid-template-columns: 185px 1fr; align-items: center; gap: 22px;
+      padding: 13px 0; border-bottom: 1px solid var(--line-soft);
     }
-    .proc-line::before {
-      content: ""; position: absolute; top: 15px; left: 15px; right: 15px;
-      height: 1px; background: var(--black); z-index: 0;
+    .gantt-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .g-bar {
+      background: var(--charcoal); color: #FFF; padding: 6px 12px;
+      font-size: 11.5px; font-weight: 700; border-radius: 3px;
     }
-    .proc-step { position: relative; z-index: 1; }
-    .proc-title { font-size: 13.5px; font-weight: 800; margin: 8px 0 3px; color: var(--black); }
-    .proc-desc { font-size: 11.2px; color: var(--gray-mid); line-height: 1.45; }
-    .strip-10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; }
-    .strip-item { position: relative; aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--black); }
-    .strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .strip-item span {
+    .g-bar.muted { background: #E5E7EB; color: var(--charcoal); }
+    .g-bar.red { background: var(--red); color: #FFF; }
+    .g-desc { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .strip-10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; margin-top: 8px; }
+    .strip-i { position: relative; aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--line-soft); }
+    .strip-i img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip-i span {
       position: absolute; bottom: 0; left: 0; right: 0;
-      background: rgba(10,10,10,0.82); color: #FFF; font-size: 8.8px; font-weight: 700;
+      background: rgba(35,35,35,0.82); color: #FFF; font-size: 8.5px; font-weight: 700;
       text-align: center; padding: 2px 0;
     }
-    .strip-item span.ai { background: rgba(220,38,38,0.88); }
+    .strip-i span.ai { background: rgba(220,38,38,0.88); }
 
-    /* ==================== SLIDE 6: FUNNEL ==================== */
-    .funnel-row { display: grid; grid-template-columns: 110px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .f-bar-bg { height: 17px; background: var(--fog-dark); overflow: hidden; }
-    .f-bar {
-      height: 100%; width: 0%; background: var(--black); color: #FFF;
-      font-size: 10px; font-weight: 800; display: flex; align-items: center; padding-left: 8px;
-      transition: width 1s cubic-bezier(.22,1,.36,1) 0.25s;
+    /* ==================== POINT BUDGET KPI STYLE (SLIDE 6 & 9) ==================== */
+    .budget-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .b-item { display: flex; flex-direction: column; }
+    .b-pill-wrap { position: relative; padding-top: 10px; }
+    .b-lime-top { position: absolute; top: 0; left: 0; z-index: 2; }
+    .b-dark-bar {
+      background: var(--charcoal); color: #FFF; padding: 11px 14px 9px;
+      border-radius: 4px; font-size: 22px; font-weight: 800; text-align: center;
+      letter-spacing: -0.02em;
     }
-    .slide.active .f-bar { width: var(--w); }
+    .b-dark-bar.red { background: var(--red); }
+    .b-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    /* ==================== CR-VISITE TABLE STYLE (SLIDE 11) ==================== */
+    .v-table { width: 100%; border-collapse: collapse; flex: 1; }
+    .v-table thead th {
+      background: var(--charcoal); color: #FFF; text-align: left;
+      padding: 10px 14px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
+    }
+    .v-table tbody td {
+      padding: 13px 14px; border-bottom: 1px solid var(--line-soft);
+      font-size: 12px; vertical-align: middle; line-height: 1.48;
+    }
+    .v-table tbody tr:last-child td { border-bottom: 1px solid var(--charcoal); }
 
     /* ==================== SLIDE 7: 6 CARDS ==================== */
-    .six-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11px; flex: 1; min-height: 0; }
-    .six-c { border: 1.2px solid var(--black); background: var(--white); display: flex; flex-direction: column; }
+    .six-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; flex: 1; min-height: 0; }
+    .six-c { border: 1px solid var(--line-soft); display: flex; flex-direction: column; background: #FFF; }
     .six-c.alert { border: 2px solid var(--red); }
     .six-p { position: relative; aspect-ratio: 1/1; overflow: hidden; }
     .six-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .six-b { padding: 7px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .six-b { padding: 8px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Donut */
-    .ring-svg { width: 62px; height: 62px; transform: rotate(-90deg); flex-shrink: 0; }
-    .ring-bg { fill: none; stroke: var(--fog-dark); stroke-width: 8; }
-    .ring-fg {
-      fill: none; stroke-width: 8; stroke-dasharray: 158; stroke-dashoffset: 158;
-      transition: stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1) 0.25s;
+    /* ==================== SLIDE 8 & 10: DECISIONS TABLE-HEADER COLUMNS ==================== */
+    .col-head-bar {
+      background: var(--charcoal); color: #FFF; padding: 9px 14px;
+      font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
     }
-    .slide.active .ring-fg { stroke-dashoffset: var(--off); }
-
-    /* ==================== SLIDE 8: A/B SPLIT ==================== */
-    .ab-grid { display: grid; grid-template-columns: 1fr 1fr; flex: 1; border: 1.2px solid var(--black); min-height: 0; }
-    .ab-half { padding: 15px 20px; display: flex; flex-direction: column; justify-content: space-between; }
-    .ab-half.right { background: var(--fog); border-left: 1.2px solid var(--black); }
-    .ab-2img { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
-    .ab-img-f { position: relative; aspect-ratio: 1/0.92; border: 1px solid var(--black); overflow: hidden; }
+    .col-head-bar.red { background: var(--red); }
+    .ab-img-f { position: relative; aspect-ratio: 1/0.92; overflow: hidden; border: 1px solid var(--line-soft); }
     .ab-img-f img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-    .ai-pill-live {
+    .ai-badge-live {
       position: absolute; top: 8px; left: 8px;
-      background: var(--black); color: #FFF; font-size: 10px; font-weight: 800;
-      padding: 4px 9px; border: 1px solid rgba(255,255,255,0.5);
+      background: var(--charcoal); color: var(--lime);
+      font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 3px;
       animation: badgePulse 2s ease-in-out infinite;
     }
-    @keyframes badgePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes badgePulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
 
-    /* ==================== SLIDE 9: ESTIMATE DARK ==================== */
-    .gb-pair { margin-bottom: 12px; }
-    .gb-r { display: grid; grid-template-columns: 72px 1fr 54px; align-items: center; gap: 10px; margin-top: 4px; }
-    .gb-tr { height: 15px; background: #27272A; overflow: hidden; }
-    .gb-fi { height: 100%; width: 0%; transition: width 1.05s cubic-bezier(.22,1,.36,1) 0.25s; }
-    .slide.active .gb-fi { width: var(--w); }
-
-    /* ==================== 2x2 ARCHITECTURAL GRID ==================== */
-    .arch-2x2 {
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-      flex: 1; border: 1.2px solid var(--black); min-height: 0;
+    /* ==================== SLIDE 12: QUESTIONS OUVERTES GUIDE LINES ==================== */
+    .q-row {
+      display: grid; grid-template-columns: 165px 1fr 22px 1.25fr; align-items: center; gap: 12px;
+      padding: 13px 0; border-bottom: 1px solid var(--line-soft);
     }
-    .arch-cell {
-      padding: 15px 19px; display: flex; flex-direction: column; justify-content: space-between;
-      border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
-      background: var(--white);
-    }
-    .arch-cell:nth-child(2n) { border-right: none; }
-    .arch-cell:nth-child(n+3) { border-bottom: none; }
-    .arch-cell.shaded { background: var(--fog); }
-
-    /* ==================== SLIDE 12: IF-THEN PLAYBOOK ==================== */
-    .ifthen-row {
-      border: 1px solid #3F3F46; background: #141416; padding: 10px 14px;
-      display: grid; grid-template-columns: 1fr 22px 1.22fr; align-items: center; gap: 10px;
-    }
-    .ifthen-row.hi { border-color: var(--red); }
-
-    /* ==================== SLIDE 13: REFERENCES ==================== */
-    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .ref-item {
-      border: 1px solid var(--line-soft); background: var(--white);
-      padding: 11px 15px; display: flex; gap: 12px; align-items: flex-start;
-    }
+    .q-row:last-child { border-bottom: none; }
 
     /* Bottom Floating Nav */
     .deck-nav {
-      position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 10px; z-index: 99;
-      background: rgba(10,10,10,0.88); backdrop-filter: blur(8px);
-      border: 1px solid #3F3F46; padding: 6px 14px; border-radius: 999px; color: #FFF;
+      background: rgba(35,35,35,0.92); backdrop-filter: blur(8px);
+      border: 1px solid #404040; padding: 6px 14px; border-radius: 999px; color: #FFF;
     }
     .nav-btn {
-      background: transparent; border: 1px solid #52525B; color: #FFF;
+      background: transparent; border: 1px solid #525252; color: #FFF;
       width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 12px; font-weight: 700;
     }
-    .nav-btn:hover { background: #27272A; }
+    .nav-btn:hover { background: #3A3A3A; }
     .nav-dots { display: flex; gap: 5px; align-items: center; }
-    .nav-dot { width: 6px; height: 6px; border-radius: 99px; background: #52525B; cursor: pointer; transition: all 0.25s; }
-    .nav-dot.active { width: 18px; background: #FFF; }
-    .nav-cnt { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 0.08em; min-width: 48px; text-align: center; }
-    .top-prog { position: absolute; top: 0; left: 0; height: 3px; background: var(--red); z-index: 20; transition: width 0.35s ease; }
+    .nav-dot { width: 6px; height: 6px; border-radius: 99px; background: #666; cursor: pointer; transition: all 0.25s; }
+    .nav-dot.active { width: 18px; background: var(--lime); }
+    .nav-cnt { font-size: 11.5px; font-weight: 700; color: #D4D4D4; min-width: 46px; text-align: center; }
+    .top-prog { position: absolute; top: 0; left: 0; height: 3px; background: var(--lime); z-index: 20; transition: width 0.35s ease; }
   </style>
 </head>
 <body>
@@ -360,453 +306,413 @@
     <div id="stage" class="stage">
       <div id="topProg" class="top-prog" style="width:7.7%;"></div>
 
-      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <!-- ==================== SLIDE 1: COVER (CHARCOAL · NO IMAGE · ARCHITECTURAL LINE BLUEPRINT) ==================== -->
       <section class="slide dark active" data-slide="1">
-        <div class="edge-top">
-          <span>DATA LITERACY FINAL PROJECT · 2026</span>
-          <span>KAGGLE 23.4K CORRELATION × LIVE A/B CAUSAL EXPERIMENT</span>
-          <span>01 / 13</span>
-        </div>
-        <div class="edge-right-vert">MINIMAL · DATA · FASHION</div>
-
-        <div class="cover-grid">
-          <div style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;" class="anim d1">
-              <span class="tag-chip">CLOTHING &amp; TEXTILES × DATA LITERACY</span>
-              <svg class="slash-icon" viewBox="0 0 64 52" fill="none">
-                <rect x="26" y="4" width="10" height="44" rx="5" transform="rotate(34 26 4)" stroke="#FFFFFF" stroke-width="1.4"/>
-                <rect x="44" y="4" width="10" height="44" rx="5" transform="rotate(34 44 4)" stroke="#71717A" stroke-width="1.4"/>
-              </svg>
-            </div>
-
-            <div class="anim d2">
-              <div style="font-family:'Oswald',sans-serif;font-size:84px;font-weight:700;line-height:0.9;letter-spacing:-0.02em;">
-                <span style="color:#FFFFFF;">REAL</span><br/>
-                <span style="color:#71717A;margin-left:36px;">OR AI?</span>
-              </div>
-              <div style="font-size:21px;font-weight:800;color:#FFFFFF;margin-top:16px;line-height:1.4;letter-spacing:-0.02em;">
-                AI 패션 모델은 소비자의 원단 신뢰를 흔들까?
-              </div>
-              <div style="font-size:13px;color:#A1A1AA;margin-top:6px;line-height:1.55;">
-                Kaggle 의류 리뷰 23,486건 상관분석 → 자체 웹 설문(66명 유입·45명 완주) A/B 인과 검증
-              </div>
-            </div>
-
-            <div class="cover-kpis anim d3">
-              <div>
-                <div class="ck-val"><span class="count" data-to="23486">0</span></div>
-                <div class="ck-lbl">Kaggle 리뷰 상관분석</div>
-              </div>
-              <div>
-                <div class="ck-val"><span class="count" data-to="66">0</span>명 <span style="font-size:16px;color:#A1A1AA;">/ 45명</span></div>
-                <div class="ck-lbl">설문 유입 / 최종 완료</div>
-              </div>
-              <div>
-                <div class="ck-val" style="color:var(--red);">p&lt;0.05</div>
-                <div class="ck-lbl">A/B 핵심 3대 지표 유의</div>
-              </div>
+        <div class="cover-body">
+          <div class="anim d1">
+            <div class="cover-kicker">DATA LITERACY FINAL REPORT · DECEMBER 2026</div>
+            <h1 class="cover-title">Real<br/>or AI?</h1>
+            <div class="cover-sub">
+              AI 패션 모델 판별력 &amp; 표기 투명성 A/B 실증 연구<br/>
+              <span style="color:#9CA3AF;font-size:15px;">Kaggle 의류 리뷰 23,486건 상관분석 × 자체 웹 A/B 실험 (유입 66명 · 완주 45명)</span>
             </div>
           </div>
 
-          <div class="cover-photo-frame anim d2">
-            <img src="assets/hero_split_cover.jpg" alt="Real vs AI Fashion Split" />
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;" class="anim d2">
+            <div>
+              <div style="margin-bottom:14px;">
+                <span class="lime">CLOTHING &amp; TEXTILES</span>
+                <span class="lime" style="margin-left:6px;background:#3A3A3A;color:#E5E7EB;">SUPABASE + GITHUB PAGES</span>
+              </div>
+              <div class="cover-meta-row">
+                <div>
+                  <div class="cm-val"><span class="count" data-to="23486">0</span></div>
+                  <div class="cm-lbl">Kaggle 의류 리뷰 EDA</div>
+                </div>
+                <div>
+                  <div class="cm-val"><span class="count" data-to="66">0</span>명 <span style="font-size:16px;color:#9CA3AF;">/ 45명</span></div>
+                  <div class="cm-lbl">설문 유입 / 최종 완료</div>
+                </div>
+                <div>
+                  <div class="cm-val" style="color:var(--lime);">p &lt; 0.05</div>
+                  <div class="cm-lbl">A/B 핵심 3대 지표 유의</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Minimalist Architectural Garment Pattern & Data Blueprint Line Drawing (Maison du Vallon Motif) -->
+            <svg width="290" height="145" viewBox="0 0 290 145" fill="none" style="opacity:0.75;">
+              <!-- Outer technical blueprint grid -->
+              <rect x="8" y="16" width="274" height="122" stroke="#D4D4D4" stroke-width="0.9"/>
+              <line x1="98" y1="16" x2="98" y2="138" stroke="#D4D4D4" stroke-width="0.8"/>
+              <line x1="196" y1="16" x2="196" y2="138" stroke="#D4D4D4" stroke-width="0.8"/>
+              <line x1="8" y1="76" x2="98" y2="76" stroke="#D4D4D4" stroke-width="0.7" stroke-dasharray="3 3"/>
+              <!-- Minimal Bodice / Coat Pattern Wireframe (Clothing Major Signature) -->
+              <path d="M126 32 L147 26 L168 32 L180 54 L170 60 L166 48 L166 124 L128 124 L128 48 L124 60 L114 54 Z" stroke="#FFFFFF" stroke-width="1"/>
+              <line x1="147" y1="26" x2="147" y2="124" stroke="#9CA3AF" stroke-width="0.7" stroke-dasharray="3 2"/>
+              <path d="M137 29 Q147 40 157 29" stroke="#FFFFFF" stroke-width="0.9"/>
+              <!-- Data / Swatch Micro Blueprint Left & Right -->
+              <rect x="22" y="32" width="60" height="30" stroke="#9CA3AF" stroke-width="0.8"/>
+              <line x1="22" y1="42" x2="82" y2="42" stroke="#9CA3AF" stroke-width="0.6"/>
+              <line x1="22" y1="52" x2="82" y2="52" stroke="#9CA3AF" stroke-width="0.6"/>
+              <line x1="42" y1="32" x2="42" y2="62" stroke="#9CA3AF" stroke-width="0.6"/>
+              <line x1="62" y1="32" x2="62" y2="62" stroke="#9CA3AF" stroke-width="0.6"/>
+              <!-- Right micro A/B chart schematic -->
+              <rect x="212" y="96" width="12" height="28" stroke="#9CA3AF" stroke-width="0.8"/>
+              <rect x="230" y="76" width="12" height="48" stroke="#C8F550" stroke-width="1.1"/>
+              <rect x="248" y="54" width="12" height="70" stroke="#FFFFFF" stroke-width="0.9"/>
+              <circle cx="52" cy="107" r="18" stroke="#C8F550" stroke-width="0.9"/>
+              <circle cx="52" cy="107" r="10" stroke="#9CA3AF" stroke-width="0.7" stroke-dasharray="2 2"/>
+              <line x1="208" y1="36" x2="268" y2="36" stroke="#9CA3AF" stroke-width="0.8"/>
+              <line x1="208" y1="43" x2="250" y2="43" stroke="#9CA3AF" stroke-width="0.6"/>
+            </svg>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>SUPABASE + GITHUB PAGES LIVE PIPELINE</span>
-          <span>← → KEYBOARD · 3M 30S PRESENTATION</span>
+        <div class="v-foot">
+          <span>← → KEYBOARD NAVIGATION · 3M 30S</span>
+          <span>REAL OR AI? · DATA LITERACY 2026</span>
         </div>
       </section>
 
       <!-- ==================== SLIDE 2: AUDIENCE HOOK ==================== -->
-      <section class="slide dark" data-slide="2">
-        <div class="edge-top">
-          <span>01 · AUDIENCE HOOK</span>
-          <span>INTERACTIVE BLIND TEST</span>
-          <span>02 / 13</span>
-        </div>
-        <div class="edge-right-vert">CLICK OR SPACE TO REVEAL</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">WHO IS</span><span class="bot-w">REAL?</span></div>
-              <div class="kr-lead">이 4장 중 ‘진짜 사람 모델’은 몇 번일까요? (동일 화질 768×768 통제 · 실제 설문 문항)</div>
+      <section class="slide" data-slide="2">
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Who is Real?</div>
+              <div class="v-kicker">01 · Audience Hook — 동일 화질(768×768) 보정 후 실제 설문 문항 체험</div>
             </div>
-            <button id="btnHookReveal" onclick="toggleHookReveal()" style="background:#FFF;color:#0A0A0A;border:none;padding:10px 18px;font-size:12.5px;font-weight:800;cursor:pointer;">
-              정답 공개하기 (SPACE) →
-            </button>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="lime">47명 블라인드 테스트</span>
+              <button id="btnHookReveal" onclick="toggleHookReveal()" class="char-pill" style="border:none;cursor:pointer;padding:7px 14px;">
+                정답 공개하기 (SPACE) →
+              </button>
+            </div>
           </div>
 
           <div id="hookGrid" class="hook-4 anim d2" onclick="toggleHookReveal()">
             <div class="h-card">
-              <div class="h-img-box">
+              <div class="h-img">
                 <img src="assets/cards/q1_real_matte.jpg" alt="Q1" />
-                <span class="h-idx">01</span>
-                <div class="h-overlay real">
-                  <span class="tag-chip" style="border-color:#FFF;color:#FFF;margin-bottom:8px;">👤 진짜 사람</span>
-                  <div class="disp" style="font-size:34px;font-weight:700;color:#FFF;">45.7% 오인</div>
-                  <div style="font-size:11.5px;color:#D4D4D8;margin-top:4px;">절반 가까이가 AI로 착각<br/>확대 조회율 1위 (19.6%)</div>
+                <span class="lime" style="position:absolute;top:10px;left:10px;">LOOK 01</span>
+                <div class="h-over real">
+                  <span class="lime" style="margin-bottom:8px;">👤 진짜 사람</span>
+                  <div style="font-size:30px;font-weight:800;">45.7% 오인</div>
+                  <div style="font-size:11.5px;color:#D1D5DB;margin-top:5px;">절반 가까이가 AI로 착각<br/>확대 조회율 1위 (19.6%)</div>
                 </div>
               </div>
-              <div class="h-meta"><span style="font-size:12px;font-weight:700;">매트 블랙 다운</span><span style="font-size:10.5px;color:#A1A1AA;">매트 나일론</span></div>
+              <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;">매트 블랙 다운</span>
+                <span style="font-size:10.5px;color:var(--muted);">매트 나일론</span>
+              </div>
             </div>
 
             <div class="h-card">
-              <div class="h-img-box">
+              <div class="h-img">
                 <img src="assets/cards/q2_ai_matte.jpg" alt="Q2" />
-                <span class="h-idx">02</span>
-                <div class="h-overlay ai">
-                  <span class="tag-chip" style="border-color:#FFF;color:#FFF;margin-bottom:8px;">🤖 AI 모델</span>
-                  <div class="disp" style="font-size:34px;font-weight:700;">97.9% 간파</div>
-                  <div style="font-size:11.5px;margin-top:4px;">47명 중 46명 포착</div>
+                <span class="lime" style="position:absolute;top:10px;left:10px;">LOOK 02</span>
+                <div class="h-over ai">
+                  <span class="char-pill" style="margin-bottom:8px;">🤖 AI 생성 모델</span>
+                  <div style="font-size:30px;font-weight:800;">97.9% 간파</div>
+                  <div style="font-size:11.5px;margin-top:5px;">47명 중 46명 포착</div>
                 </div>
               </div>
-              <div class="h-meta"><span style="font-size:12px;font-weight:700;">차콜 울 하프코트</span><span style="font-size:10.5px;color:#A1A1AA;">매트 울 혼방</span></div>
+              <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;">차콜 울 하프코트</span>
+                <span style="font-size:10.5px;color:var(--muted);">매트 울 혼방</span>
+              </div>
             </div>
 
             <div class="h-card">
-              <div class="h-img-box">
+              <div class="h-img">
                 <img src="assets/cards/q3_ai_fur.jpg" alt="Q3" />
-                <span class="h-idx">03</span>
-                <div class="h-overlay ai">
-                  <span class="tag-chip" style="border-color:#FFF;color:#FFF;margin-bottom:8px;">🤖 AI 모델</span>
-                  <div class="disp" style="font-size:34px;font-weight:700;">100% 간파</div>
-                  <div style="font-size:11.5px;margin-top:4px;">47명 전원 정확 판별</div>
+                <span class="lime" style="position:absolute;top:10px;left:10px;">LOOK 03</span>
+                <div class="h-over ai">
+                  <span class="char-pill" style="margin-bottom:8px;">🤖 AI 생성 모델</span>
+                  <div style="font-size:30px;font-weight:800;">100% 간파</div>
+                  <div style="font-size:11.5px;margin-top:5px;">47명 전원 정확 판별</div>
                 </div>
               </div>
-              <div class="h-meta"><span style="font-size:12px;font-weight:700;">모카 시어링 퍼</span><span style="font-size:10.5px;color:#A1A1AA;">컬리 시어링</span></div>
+              <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;">모카 시어링 퍼</span>
+                <span style="font-size:10.5px;color:var(--muted);">컬리 시어링</span>
+              </div>
             </div>
 
             <div class="h-card">
-              <div class="h-img-box">
+              <div class="h-img">
                 <img src="assets/cards/q4_real_fur.jpg" alt="Q4" />
-                <span class="h-idx">04</span>
-                <div class="h-overlay real">
-                  <span class="tag-chip" style="border-color:#FFF;color:#FFF;margin-bottom:8px;">👤 진짜 사람</span>
-                  <div class="disp" style="font-size:34px;font-weight:700;">95.7% 정답</div>
-                  <div style="font-size:11.5px;color:#D4D4D8;margin-top:4px;">자연광·배경으로 실사 판별</div>
+                <span class="lime" style="position:absolute;top:10px;left:10px;">LOOK 04</span>
+                <div class="h-over real">
+                  <span class="lime" style="margin-bottom:8px;">👤 진짜 사람</span>
+                  <div style="font-size:30px;font-weight:800;">95.7% 정답</div>
+                  <div style="font-size:11.5px;color:#D1D5DB;margin-top:5px;">자연광·배경으로 실사 판별</div>
                 </div>
               </div>
-              <div class="h-meta"><span style="font-size:12px;font-weight:700;">버터 크림 퍼 자켓</span><span style="font-size:10.5px;color:#A1A1AA;">컬리 에코 퍼</span></div>
+              <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;">버터 크림 퍼 자켓</span>
+                <span style="font-size:10.5px;color:var(--muted);">컬리 에코 퍼</span>
+              </div>
             </div>
           </div>
 
-          <div class="anim d3" style="margin-top:10px;border-top:1px solid #27272A;padding-top:9px;display:flex;justify-content:space-between;font-size:12.5px;color:#D4D4D8;">
-            <span><b style="color:#FFF;">배경:</b> 쇼핑몰 촬영비 절감을 위해 AI 모델이 급증 중 — <span style="color:#F87171;font-weight:800;">“AI 모델 사용을 밝히면 소비자는 옷의 원단을 믿고 살까?”</span></span>
-            <span style="color:#71717A;font-weight:700;">START STORY</span>
+          <div class="anim d3" style="margin-top:12px;padding:11px 16px;background:var(--charcoal);color:#FFF;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+            <span><span class="lime" style="margin-right:10px;">핵심 질문</span>온라인 쇼핑몰의 AI 모델 급증 시대 — <b>“AI 착용을 밝히면 소비자는 옷의 원단을 믿고 살까?”</b></span>
+            <span style="color:#9CA3AF;font-size:11px;">카드를 클릭해 정답 확인</span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>STAGE 01 · AUDIENCE HOOK</span>
-          <span>REAL vs AI FASHION MODEL</span>
-        </div>
+        <div class="v-foot"><span>02 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 3: STORYLINE & OVERVIEW (BEGINNER-FRIENDLY) ==================== -->
+      <!-- ==================== SLIDE 3: STORYLINE (SECOND OEUVRE TIMELINE) ==================== -->
       <section class="slide" data-slide="3">
-        <div class="edge-top">
-          <span>02 · RESEARCH STORYLINE (한눈에 보는 연구 흐름)</span>
-          <span>CORRELATION → HYPOTHESIS → A/B CAUSALITY</span>
-          <span>03 / 13</span>
-        </div>
-        <div class="edge-right-vert">END-TO-END STORYLINE</div>
-
-        <div class="body-pad" style="justify-content:space-between;">
-          <div class="head-row anim d1" style="margin-bottom:6px;">
-            <div>
-              <div class="overlap-title"><span class="top-w">WORK</span><span class="bot-w">STORYLINE</span></div>
-              <div class="kr-lead">처음 보는 청중도 10초 만에 이해하는 ‘상관분석 → 가설 → A/B 검증 → 문제별 해결책’ 구조</div>
+        <div class="v-pad" style="justify-content:space-between;">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Research<br/>Storyline</div>
+              <div class="v-kicker">02 · 처음 보는 청중도 10초 만에 이해하는 ‘상관분석 → 가설 → A/B 인과 검증’ 구조</div>
             </div>
-            <svg class="slash-icon" viewBox="0 0 64 52" fill="none">
-              <rect x="26" y="4" width="10" height="44" rx="5" transform="rotate(34 26 4)" stroke="#0A0A0A" stroke-width="1.4"/>
-              <rect x="44" y="4" width="10" height="44" rx="5" transform="rotate(34 44 4)" stroke="#9CA3AF" stroke-width="1.4"/>
-            </svg>
+            <div class="v-lead">
+              온라인 의류는 만져볼 수 없어 모델 사진이 핵심 단서.<br/>
+              <span style="color:var(--muted);font-weight:500;">거시 리뷰 분석과 자체 웹 실험을 하나로 연결.</span>
+            </div>
           </div>
 
-          <!-- Beginner-Friendly 1-Line Problem Definition -->
-          <div class="mono-box fog anim d1" style="padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:14px;">
-            <div style="font-size:12.5px;color:var(--black);line-height:1.45;">
-              <b>연구 배경(Why):</b> 온라인 의류는 직접 만져볼 수 없어 <b>‘모델 착용 사진’</b>이 원단 신뢰의 핵심 단서. AI 모델 도입이 빠르게 늘고 있으나, <b>실물 괴리 우려와 AI 표기 투명성</b>이 구매에 미치는 실증 데이터는 부족.
+          <div class="anim d2">
+            <div class="gantt-row" style="padding-top:0;">
+              <div><span class="lime">STEP 01 · 상관분석</span><div style="font-size:11px;color:var(--muted);margin-top:4px;">거시 시장 병목 탐색</div></div>
+              <div class="gantt-bars">
+                <div style="grid-column:span 2;"><div class="g-bar">Kaggle 의류 리뷰 23,486건 EDA</div><div class="g-desc">히스토그램·Z vs IQR 이상치 검증 및 ‘원단·사진 불신 → 추천률 -27.2%p’ 상관관계 발견</div></div>
+                <div style="grid-column:span 2;"><div class="g-bar muted">병목 진단 &amp; 가설 수립 (H1 · H2)</div><div class="g-desc">질감 소재(스웨터 2.8배↑)의 실물 불신이 AI 표기 시 인과적으로 증폭되는지 검증 설계</div></div>
+              </div>
             </div>
-            <span class="tag-chip blk">의류학 × 데이터 의사결정</span>
-          </div>
 
-          <!-- 4-Step Connected Storyline -->
-          <div class="proc-line anim d2">
-            <div class="proc-step">
-              <span class="num-dot">01</span>
-              <div class="proc-title">시장 상관분석 (Kaggle)</div>
-              <div class="proc-desc"><b>23,486건</b> 의류 리뷰 EDA·이상치 검증 → ‘원단·사진 괴리’가 저평점 핵심 병목임을 확인</div>
+            <div class="gantt-row">
+              <div><span class="lime">STEP 02 · A/B 실험</span><div style="font-size:11px;color:var(--muted);margin-top:4px;">자체 웹 설문·인과 검증</div></div>
+              <div class="gantt-bars">
+                <div><div class="g-bar muted">화질 통제 10장</div><div class="g-desc">실사·AI 768×768 균일화</div></div>
+                <div style="grid-column:span 2;"><div class="g-bar red">50:50 랜덤 A/B 진행 (66명 유입 · 45명 완주)</div><div class="g-desc">A안(미표기 22명) vs B안(AI 표기 23명) · Supabase 573건 실시간 로그</div></div>
+                <div><div class="g-bar">통계 유의 입증</div><div class="g-desc">핵심 3대 지표 p&lt;0.05</div></div>
+              </div>
             </div>
-            <div class="proc-step">
-              <span class="num-dot">02</span>
-              <div class="proc-title">가설 수립 &amp; 웹 실험 제작</div>
-              <div class="proc-desc">상관관계를 넘어 인과 검증 위해 <b>10장 화질 통제 웹 설문</b> 직접 구축(Supabase 실시간 수집)</div>
-            </div>
-            <div class="proc-step">
-              <span class="num-dot red">03</span>
-              <div class="proc-title">50:50 A/B 테스트 진행</div>
-              <div class="proc-desc"><b>66명 유입 · 45명 완주</b>(A 22명 미표기 vs B 23명 AI 표기) · 원단 의심 &amp; 구매신뢰 인과 검증</div>
-            </div>
-            <div class="proc-step">
-              <span class="num-dot">04</span>
-              <div class="proc-title">전단계 단점 점검 &amp; 대응안</div>
-              <div class="proc-desc">AI 비평가 검증 + <b>문제 발생 시(If-Then) 조건부 해결책</b> 및 실물 원단 접사(C안) 제시</div>
+
+            <div class="gantt-row" style="border-bottom:none;padding-bottom:6px;">
+              <div><span class="lime">STEP 03 · 단점 &amp; 해법</span><div style="font-size:11px;color:var(--muted);margin-top:4px;">의사결정 로드맵</div></div>
+              <div class="gantt-bars">
+                <div style="grid-column:span 2;"><div class="g-bar muted">전단계 단점 &amp; AI 비평가 검증</div><div class="g-desc">마스킹·프라이밍·군집화·소표본 리스크 투명 공개 및 보완</div></div>
+                <div style="grid-column:span 2;"><div class="g-bar">If → Then 대응 시나리오 &amp; C안(원단 접사)</div><div class="g-desc">문제 상황별 해결방안 + 소재별 하이브리드 촬영 가이드 제시</div></div>
+              </div>
             </div>
           </div>
 
           <div class="anim d3">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:11.5px;font-weight:800;">직접 설계한 실험 자극물 10장 — Part 1 블라인드 판별(6장) + Part 2 20대 겨울 의류 A/B(4장)</span>
-              <span class="tag-chip">화질 격차 제거 · 768×768 균일화</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--charcoal);">실험 자극물 10장 전체 (Part 1 판별 6장 + Part 2 20대 A/B 4장)</span>
+              <span class="lime">768×768 화질 격차 통제 완료</span>
             </div>
             <div class="strip-10">
-              <div class="strip-item"><img src="assets/cards/q1_real_matte.jpg" alt="" /><span>Q1 REAL</span></div>
-              <div class="strip-item"><img src="assets/cards/q2_ai_matte.jpg" alt="" /><span class="ai">Q2 AI</span></div>
-              <div class="strip-item"><img src="assets/cards/q3_ai_fur.jpg" alt="" /><span class="ai">Q3 AI</span></div>
-              <div class="strip-item"><img src="assets/cards/q4_real_fur.jpg" alt="" /><span>Q4 REAL</span></div>
-              <div class="strip-item"><img src="assets/cards/q5_ai_duffle.jpg" alt="" /><span class="ai">Q5 AI</span></div>
-              <div class="strip-item"><img src="assets/cards/q6_real_coat.jpg" alt="" /><span>Q6 REAL</span></div>
-              <div class="strip-item"><img src="assets/cards/ab1_20s_hood_coat.jpg" alt="" /><span class="ai">AB1 울</span></div>
-              <div class="strip-item"><img src="assets/cards/ab2_20s_puffer.jpg" alt="" /><span class="ai">AB2 다운</span></div>
-              <div class="strip-item"><img src="assets/cards/ab3_20s_mustang.jpg" alt="" /><span class="ai">AB3 스웨이드</span></div>
-              <div class="strip-item"><img src="assets/cards/ab4_20s_mohair.jpg" alt="" /><span class="ai">AB4 모헤어</span></div>
+              <div class="strip-i"><img src="assets/cards/q1_real_matte.jpg" alt="" /><span>Q1 REAL</span></div>
+              <div class="strip-i"><img src="assets/cards/q2_ai_matte.jpg" alt="" /><span class="ai">Q2 AI</span></div>
+              <div class="strip-i"><img src="assets/cards/q3_ai_fur.jpg" alt="" /><span class="ai">Q3 AI</span></div>
+              <div class="strip-i"><img src="assets/cards/q4_real_fur.jpg" alt="" /><span>Q4 REAL</span></div>
+              <div class="strip-i"><img src="assets/cards/q5_ai_duffle.jpg" alt="" /><span class="ai">Q5 AI</span></div>
+              <div class="strip-i"><img src="assets/cards/q6_real_coat.jpg" alt="" /><span>Q6 REAL</span></div>
+              <div class="strip-i"><img src="assets/cards/ab1_20s_hood_coat.jpg" alt="" /><span class="ai">AB1 울</span></div>
+              <div class="strip-i"><img src="assets/cards/ab2_20s_puffer.jpg" alt="" /><span class="ai">AB2 다운</span></div>
+              <div class="strip-i"><img src="assets/cards/ab3_20s_mustang.jpg" alt="" /><span class="ai">AB3 스웨이드</span></div>
+              <div class="strip-i"><img src="assets/cards/ab4_20s_mohair.jpg" alt="" /><span class="ai">AB4 모헤어</span></div>
             </div>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>STEP 01 KAGGLE (23,486) → STEP 02 LIVE EXPERIMENT (N=66 / 45 COMPLETE)</span>
-          <span>STORYLINE MAP</span>
-        </div>
+        <div class="v-foot"><span>03 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 4: KAGGLE MACRO EDA ==================== -->
+      <!-- ==================== SLIDE 4: KAGGLE MACRO EDA (TRAVAUX D'AVRIL 3-COL) ==================== -->
       <section class="slide" data-slide="4">
-        <div class="edge-top">
-          <span>03 · STEP 01 MACRO EDA (KAGGLE)</span>
-          <span>HISTOGRAM · Z-SCORE vs IQR OUTLIERS</span>
-          <span>04 / 13</span>
-        </div>
-        <div class="edge-right-vert">DATA DIAGNOSTICS</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">KAGGLE</span><span class="bot-w">23,486</span></div>
-              <div class="kr-lead">먼저 2.3만 건 실제 의류 리뷰를 탐색(EDA) — 분포 모양에 따라 이상치 기준(Z vs IQR) 검증</div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Kaggle 23,486<br/>EDA &amp; Outliers</div>
+              <div class="v-kicker">03 · Women's E-Commerce Clothing Reviews — 분포 확인 후 Z-score vs IQR 기준 비교</div>
             </div>
-            <div style="text-align:right;">
-              <div class="disp" style="font-size:32px;font-weight:700;line-height:1;">22,641<span style="font-size:14px;color:var(--gray-mid);"> VALID REVIEWS</span></div>
-              <div style="font-size:11px;color:var(--gray-mid);font-weight:700;">평균 4.18★ · 추천률 81.9% · 텍스트 결측 845건 제외</div>
+            <div class="v-lead">
+              유효 텍스트 리뷰 22,641건 (결측 845건 분리)<br/>
+              <span style="color:var(--muted);font-weight:500;">평균 평점 4.18★ · 전체 추천률 81.9%</span>
             </div>
           </div>
 
-          <div class="mono-box anim d2" style="flex:1;padding:7px;display:flex;align-items:center;justify-content:center;min-height:0;">
+          <div class="anim d2" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
             <img src="assets/charts/kaggle_eda_outliers.png" alt="Kaggle EDA Z vs IQR" style="max-width:100%;max-height:100%;object-fit:contain;" />
           </div>
 
-          <div class="anim d3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:9px;">
-            <div class="mono-box soft" style="padding:9px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:var(--gray-mid);">① AGE (준정규 · 18~99세)</div>
-              <div style="font-size:11.5px;margin-top:3px;">중앙값 <b>41세</b>. Z&gt;2(731건) vs IQR(109건) — 실제 고령층 확인 후 유지.</div>
+          <div class="anim d3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);">
+            <div>
+              <span class="lime">AGE · 준정규분포</span>
+              <div style="font-size:11.5px;color:#374151;margin-top:6px;line-height:1.48;">
+                중앙값 <b>41세</b>(18~99세). Z&gt;2(731건) vs IQR(109건) — 실제 고령 고객층으로 확인되어 제거하지 않음.
+              </div>
             </div>
-            <div class="mono-box soft" style="padding:9px 12px;">
-              <div style="font-size:10.5px;font-weight:800;color:var(--red);">② 공감 수 (극단 우측 왜도)</div>
-              <div style="font-size:11.5px;margin-top:3px;">Z(3.9%) vs IQR(9.1%) <b>2.3배 괴리</b> → 왜도 분포에 Z 자동 삭제 부적합.</div>
+            <div>
+              <span class="lime">공감 수 · 극단 우측 왜도</span>
+              <div style="font-size:11.5px;color:#374151;margin-top:6px;line-height:1.48;">
+                Z(3.9%) vs IQR(9.1%)로 <b>2.3배 괴리</b>. 종모양이 아닌 분포에서 정규분포 가정 Z 자동 삭제의 위험성 확인.
+              </div>
             </div>
-            <div class="mono-box fog" style="padding:9px 12px;">
-              <div style="font-size:10.5px;font-weight:800;">③ 전처리 원칙</div>
-              <div style="font-size:11.5px;margin-top:3px;">입력 오류 아님 검증 → <b>극단값 자동 제거 금지</b>, 전수 유지 분석.</div>
+            <div>
+              <span class="lime">전처리 판단 근거</span>
+              <div style="font-size:11.5px;color:#374151;margin-top:6px;line-height:1.48;">
+                입력 오류 아님을 원본 행으로 점검 → <b>전수 유지 원칙</b> 수립 후 자체 실험 데이터에도 동일 적용.
+              </div>
             </div>
           </div>
 
-          <div class="risk-strip anim d4">
-            <b>⚠️ 이 단계의 단점 &amp; 보완:</b>
-            <span>Kaggle은 영미권 여성 의류 중심(평균 43세)이며 AI 모델 여부가 기록되지 않음 → <b>한국 20대 대상 직접 웹 실험(Step 2)</b>으로 지역·연령·인과 한계 보완.</span>
+          <div class="risk-note anim d4">
+            <span class="red-tag">단계 단점</span>
+            <span>Kaggle은 영미권 여성 리뷰(평균 43세) 중심이며 AI 모델 표기 변수가 없음 → <b>한국 20대 대상 직접 웹 A/B 실험(Step 2)으로 한계 보완.</b></span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>SOURCE: KAGGLE WOMEN'S E-COMMERCE CLOTHING REVIEWS (N=23,486)</span>
-          <span>EDA &amp; OUTLIERS</span>
-        </div>
+        <div class="v-foot"><span>04 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
       <!-- ==================== SLIDE 5: CORRELATION → BOTTLENECK HYPOTHESIS ==================== -->
       <section class="slide" data-slide="5">
-        <div class="edge-top">
-          <span>04 · CORRELATION → BOTTLENECK &amp; HYPOTHESIS</span>
-          <span>WHY WE DESIGNED THE A/B TEST</span>
-          <span>05 / 13</span>
-        </div>
-        <div class="edge-right-vert">CORRELATION → HYPOTHESIS</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">FABRIC</span><span class="bot-w">BOTTLENECK</span></div>
-              <div class="kr-lead">상관분석 발견: 사진·원단 불신 시 추천률 <span style="color:var(--red);">-27.2%p 급락</span> · 스웨터 원단 불만 <span style="color:var(--red);">2.8배↑</span></div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Fabric Mismatch<br/>&amp; Hypothesis</div>
+              <div class="v-kicker">04 · 상관관계 분석 → 핵심 병목 진단 → A/B 테스트 가설 수립</div>
             </div>
-            <span class="tag-chip red">저평점(1~2★) 66.5%가 원단·사진 언급</span>
+            <div class="v-lead">
+              사진·원단 복합 불신 시 추천률 <span style="color:var(--red);">-27.2%p 급락</span><br/>
+              <span style="color:var(--muted);font-weight:500;">저평점(1~2★) 리뷰의 66.5%가 원단·사진 언급</span>
+            </div>
           </div>
 
-          <div class="mono-box anim d2" style="flex:1;padding:7px;display:flex;align-items:center;justify-content:center;min-height:0;">
+          <div class="anim d2" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
             <img src="assets/charts/kaggle_fabric_mismatch.png" alt="Kaggle Fabric Mismatch" style="max-width:100%;max-height:100%;object-fit:contain;" />
           </div>
 
-          <!-- Explicit Logic Bridge: Correlation -> Bottleneck -> Hypothesis -->
-          <div class="anim d3" style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:11px;margin-top:9px;">
-            <div class="mono-box soft" style="padding:10px 13px;">
-              <div style="font-size:10.5px;font-weight:800;color:var(--gray-mid);">STEP A · 데이터 상관관계 발견</div>
-              <div style="font-size:11.8px;margin-top:3px;line-height:1.45;">
-                사진+원단 불신군 추천률 <b>57.8%</b>(일반 85.0%). 특히 질감이 중요한 <b>스웨터(16.6%)</b>가 재킷(5.9%)보다 불만 <b>2.8배↑</b>.
+          <div class="anim d3" style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);">
+            <div>
+              <span class="lime">01 · 상관관계 발견</span>
+              <div style="font-size:11.5px;color:#374151;margin-top:6px;line-height:1.48;">
+                사진+원단 불신군 추천률 <b>57.8%</b>(일반 85.0%). <b>스웨터(16.6%)</b>가 재킷(5.9%)보다 원단 불만 <b>2.8배↑</b>.
               </div>
             </div>
-            <div class="mono-box" style="border-color:var(--red);padding:10px 13px;">
-              <div style="font-size:10.5px;font-weight:800;color:var(--red);">STEP B · 핵심 병목 진단</div>
-              <div style="font-size:11.8px;margin-top:3px;line-height:1.45;">
-                소비자 이탈의 핵심 병목은 <b>“사진 속 원단이 실물과 다를 것”</b>이라는 불신. AI 모델 도입 시 이 병목이 더 심화될 위험.
+            <div>
+              <span class="lime">02 · 핵심 병목 진단</span>
+              <div style="font-size:11.5px;color:#374151;margin-top:6px;line-height:1.48;">
+                구매 이탈 병목은 <b>“사진과 실물 원단의 괴리”</b>. AI 모델 도입 시 소비자의 원단 불신이 더 증폭될 위험.
               </div>
             </div>
-            <div style="background:var(--black);color:#FFF;padding:10px 14px;">
-              <div style="font-size:10.5px;font-weight:800;color:#F87171;">STEP C · 검증할 A/B 가설 수립</div>
-              <div style="font-size:11.8px;margin-top:3px;line-height:1.45;">
-                <b>H1:</b> ‘AI 모델 착용’ 표기 시 원단 의심 급증 &amp; 구매신뢰 하락.<br/>
-                <b>H2:</b> 매트 소재보다 <b>질감 민감 소재(스웨이드·모헤어)</b>에서 타격 집중.
+            <div style="background:var(--charcoal);color:#FFF;padding:10px 14px;border-radius:3px;">
+              <span class="lime">03 · A/B 검증 가설</span>
+              <div style="font-size:11.5px;margin-top:6px;line-height:1.48;">
+                <b>H1:</b> ‘AI 표기’ 시 원단 의심 급증 &amp; 구매신뢰 하락.<br/>
+                <b>H2:</b> 매트보다 <b>스웨이드·모헤어(질감 소재)</b> 타격 집중.
               </div>
             </div>
           </div>
 
-          <div class="risk-strip anim d4">
-            <b>⚠️ 상관관계의 단점:</b>
-            <span>리뷰 키워드 분석은 “원단 불신과 저평점이 함께 나타난다”는 상관관계일 뿐 → <b>‘AI 표기’가 원인인지 확인하려면 무작위 통제 A/B 실험 필수!</b></span>
+          <div class="risk-note anim d4">
+            <span class="red-tag">상관관계 단점</span>
+            <span>리뷰 분석은 ‘함께 나타난다’는 상관관계일 뿐 → <b>AI 표기가 직접 원인(인과)인지 증명하기 위해 무작위 통제 A/B 실험 직접 수행.</b></span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>N=22,641 TEXT REVIEWS · ALL KEYWORD GAPS p &lt; 0.0001</span>
-          <span>HYPOTHESIS FORMULATION</span>
-        </div>
+        <div class="v-foot"><span>05 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 6: SURVEY PARTICIPATION & FUNNEL EDA ==================== -->
+      <!-- ==================== SLIDE 6: SURVEY PARTICIPATION & FUNNEL (POINT BUDGET STYLE) ==================== -->
       <section class="slide" data-slide="6">
-        <div class="edge-top">
-          <span>05 · LIVE SURVEY PARTICIPATION &amp; FUNNEL EDA</span>
-          <span>WHO PARTICIPATED · HOW WE VERIFIED QUALITY</span>
-          <span>06 / 13</span>
-        </div>
-        <div class="edge-right-vert">N=66 LANDING · N=45 COMPLETE</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1" style="margin-bottom:8px;">
-            <div>
-              <div class="overlap-title"><span class="top-w">SURVEY</span><span class="bot-w">FUNNEL</span></div>
-              <div class="kr-lead">자체 웹 설문 <span style="color:var(--red);">총 66명 유입 · 47명 참여 · 45명 완주(68.2%)</span> — 총 573건 실시간 로그 수집</div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Survey Scale<br/>&amp; Funnel EDA</div>
+              <div class="v-kicker">05 · 자체 제작 웹 설문 참여 인원(2026.12.16 Supabase 실시간 수집) 및 소요시간 이상치 검증</div>
             </div>
-            <span class="tag-chip blk">A군 22명 vs B군 23명 · 완벽 균형(p=0.95)</span>
+            <div class="v-lead">
+              총 573건 실시간 이벤트 로그 적재<br/>
+              <span style="color:var(--muted);font-weight:500;">A군 22명 vs B군 23명 · 기초 실력 완벽 균형(p=0.95)</span>
+            </div>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:10px;">
-            <div class="mono-box soft" style="padding:10px 14px;">
-              <div style="font-size:10.5px;font-weight:800;margin-bottom:6px;letter-spacing:0.06em;">설문 참여자 단계별 전환 퍼널 (2026.12.16 실시간 Supabase 수집)</div>
-              <div class="funnel-row"><span style="font-size:11px;font-weight:700;">1. 링크 유입</span><div class="f-bar-bg"><div class="f-bar" style="--w:100%;">100%</div></div><span style="text-align:right;font-size:11.5px;font-weight:800;">66명</span></div>
-              <div class="funnel-row"><span style="font-size:11px;font-weight:700;">2. Part 1 참여</span><div class="f-bar-bg"><div class="f-bar" style="--w:71.2%;background:#3F3F46;">71.2%</div></div><span style="text-align:right;font-size:11.5px;font-weight:800;">47명 (281건)</span></div>
-              <div class="funnel-row"><span style="font-size:11px;font-weight:700;">3. 최종 완주</span><div class="f-bar-bg"><div class="f-bar" style="--w:68.2%;background:#0A0A0A;">68.2%</div></div><span style="text-align:right;font-size:11.5px;font-weight:800;">45명 (180건)</span></div>
-              <div class="funnel-row" style="margin-bottom:0;"><span style="font-size:11px;font-weight:700;color:var(--red);">4. 공유(리텐션)</span><div class="f-bar-bg"><div class="f-bar" style="--w:6%;background:var(--red);"></div></div><span style="text-align:right;font-size:11.5px;font-weight:800;color:var(--red);">1명 (2.2%)</span></div>
-            </div>
-
-            <div class="mono-box fog" style="padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;">
-              <div style="font-size:10.5px;font-weight:800;letter-spacing:0.06em;">참여자 표본 구성 및 품질 점검 요약</div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0;">
-                <div style="background:#FFF;border:1px solid var(--black);padding:7px 9px;">
-                  <div class="disp" style="font-size:22px;font-weight:700;line-height:1;">45명</div>
-                  <div style="font-size:10px;color:var(--gray-mid);font-weight:700;">최종 완료자</div>
-                </div>
-                <div style="background:#FFF;border:1px solid var(--black);padding:7px 9px;">
-                  <div class="disp" style="font-size:22px;font-weight:700;line-height:1;">43.7초</div>
-                  <div style="font-size:10px;color:var(--gray-mid);font-weight:700;">소요시간 중앙값</div>
-                </div>
-                <div style="background:#FFF;border:1px solid var(--black);padding:7px 9px;">
-                  <div class="disp" style="font-size:22px;font-weight:700;line-height:1;">0건</div>
-                  <div style="font-size:10px;color:var(--gray-mid);font-weight:700;">10초 미만 날림</div>
-                </div>
+          <!-- Signature Point Budget Lime-Over-Charcoal KPI Strip -->
+          <div class="budget-grid anim d2" style="margin-bottom:12px;">
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">링크 유입</span>
+                <div class="b-dark-bar">66명</div>
               </div>
-              <div style="font-size:11px;color:var(--gray-dark);font-weight:600;">
-                • 시작자(47명) 중 <b>95.7%(45명) 끝까지 완주</b> / A·B 무작위 배정(22:23)
+              <div class="b-note">랜딩 페이지 고유 세션<br/>100% 기준선</div>
+            </div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">Part 1 참여</span>
+                <div class="b-dark-bar">47명 (71.2%)</div>
               </div>
+              <div class="b-note">블라인드 판별 281건 응답<br/>시작 이탈 28.8%(19명)</div>
+            </div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">최종 완료</span>
+                <div class="b-dark-bar">45명 (68.2%)</div>
+              </div>
+              <div class="b-note">A/B 180건 · 시작자 <b>95.7% 완주</b><br/>중앙값 43.7초 · 날림 0건</div>
+            </div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">리텐션 공유</span>
+                <div class="b-dark-bar red">1명 (2.2%)</div>
+              </div>
+              <div class="b-note">완료자 대비 자발 공유 저조<br/><b>핵심 바이럴 병목 식별</b></div>
             </div>
           </div>
 
-          <div class="mono-box anim d3" style="flex:1;padding:5px;display:flex;align-items:center;justify-content:center;min-height:0;">
-            <img src="assets/charts/eda_duration_outliers.png" alt="Duration Outliers Z vs IQR" style="max-width:100%;max-height:100%;object-fit:contain;" />
+          <div class="anim d3" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
+            <img src="assets/charts/eda_duration_outliers.png" alt="Survey Duration Outliers" style="max-width:100%;max-height:100%;object-fit:contain;" />
           </div>
 
-          <div class="risk-strip anim d4">
-            <b>⚠️ 수집 단계 단점:</b>
-            <span>① 첫 화면 시작 전 이탈 <b>28.8%(19명)</b> ② 결과 공유율 <b>2.2%(1명)</b> ③ 20대 지인 중심 소표본(N=45) → <b>Slide 11–12에서 보완책 제시.</b></span>
+          <div class="risk-note anim d4">
+            <span class="red-tag">수집 단점</span>
+            <span>① 첫 화면 이탈(28.8%) 및 공유율(2.2%) 병목 ② 20대 중심 파일럿 소표본(N=45) ③ 746.5초 극단치 1건 마스킹 → <b>IQR 제외 민감도(N=40) 병행 검증.</b></span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>281 PART-1 GUESSES + 180 PART-2 A/B EVALUATIONS = 461 CORE OBSERVATIONS</span>
-          <span>FUNNEL &amp; DURATION EDA</span>
-        </div>
+        <div class="v-foot"><span>06 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
       <!-- ==================== SLIDE 7: PART 1 BLIND DETECTION RESULT ==================== -->
       <section class="slide" data-slide="7">
-        <div class="edge-top">
-          <span>06 · PART 1 RESULT (47명 · 281건 판별)</span>
-          <span>CAN CONSUMERS SPOT AI MODELS?</span>
-          <span>07 / 13</span>
-        </div>
-        <div class="edge-right-vert">AI SUSPICION PARADOX</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">BLIND</span><span class="bot-w">RESULT</span></div>
-              <div class="kr-lead">AI 모델은 99.3% 간파, 오히려 <span style="color:var(--red);">진짜 사람 22.1%를 AI로 착각</span>(‘AI 의심병’)</div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Blind Detection<br/>Result</div>
+              <div class="v-kicker">06 · Part 1 (47명 · 281건) — AI는 99.3% 간파, 오히려 진짜 사람 22.1%를 AI로 의심</div>
             </div>
-            <span class="tag-chip red">전체 정답률 88.6% (p&lt;0.0001)</span>
+            <div class="v-lead">
+              전체 정답률 88.6% (vs 50% 우연 p&lt;0.0001)<br/>
+              <span style="color:var(--red);">Q1 실사 스튜디오 다운: 45.7% AI 오인</span>
+            </div>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin-bottom:11px;">
-            <div class="mono-box soft" style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
-              <svg class="ring-svg" viewBox="0 0 62 62">
-                <circle class="ring-bg" cx="31" cy="31" r="25"/>
-                <circle class="ring-fg" cx="31" cy="31" r="25" stroke="#0A0A0A" style="--off:1.1;"/>
-              </svg>
-              <div>
-                <div style="font-size:10.5px;font-weight:700;color:var(--gray-mid);">AI 모델 사진 감별률</div>
-                <div class="disp" style="font-size:29px;font-weight:700;line-height:1;">99.3%</div>
-                <div style="font-size:10.5px;color:var(--gray-dark);font-weight:600;margin-top:2px;">140 / 141건 즉시 포착</div>
+          <div class="anim d2" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:16px;margin-bottom:14px;">
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">AI 모델 감별률</span>
+                <div class="b-dark-bar">99.3% <span style="font-size:13px;font-weight:500;color:#D1D5DB;">(140/141)</span></div>
               </div>
+              <div class="b-note">Q3 시어링·Q5 더플 100%, Q2 울코트 97.9% 포착</div>
             </div>
-
-            <div class="mono-box" style="border-color:var(--red);display:flex;align-items:center;gap:12px;padding:10px 14px;">
-              <svg class="ring-svg" viewBox="0 0 62 62">
-                <circle class="ring-bg" cx="31" cy="31" r="25"/>
-                <circle class="ring-fg" cx="31" cy="31" r="25" stroke="#DC2626" style="--off:34.9;"/>
-              </svg>
-              <div>
-                <div style="font-size:10.5px;font-weight:700;color:var(--red);">진짜 사람 사진 감별률</div>
-                <div class="disp" style="font-size:29px;font-weight:700;line-height:1;color:var(--red);">77.9%</div>
-                <div style="font-size:10.5px;color:var(--gray-dark);font-weight:600;margin-top:2px;">22.1%가 실사를 AI로 오인</div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">진짜 사람 감별률</span>
+                <div class="b-dark-bar red">77.9% <span style="font-size:13px;font-weight:500;">(오인 22.1%)</span></div>
               </div>
+              <div class="b-note">깔끔한 스튜디오 실사일수록 AI로 의심(‘AI 의심병’)</div>
             </div>
-
-            <div style="background:var(--black);color:#FFF;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;">
-              <div style="font-size:9.5px;font-weight:800;letter-spacing:0.1em;color:#A1A1AA;">🔍 확대 클릭 행동(Zoom) 분석</div>
-              <div style="font-size:15.5px;font-weight:800;margin:3px 0;">확대(n=14) 정답률 50.0% vs 미확대 90.6%</div>
-              <div style="font-size:10.8px;color:#D4D4D8;line-height:1.4;">
-                확대해서 틀린 게 아니라 <b>가장 헷갈리는 실사 스튜디오 컷(Q1)</b>을 의심하며 확대 확인한 신호.
-              </div>
+            <div style="background:#F9FAFB;border:1px solid var(--line-soft);padding:11px 14px;display:flex;flex-direction:column;justify-content:center;">
+              <div><span class="lime">🔍 확대(Zoom) 행동 신호</span></div>
+              <div style="font-size:13.5px;font-weight:800;margin-top:5px;">확대(n=14) 정답률 50.0% vs 미확대 90.6%</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">확대 역효과가 아닌, <b>고난도 실사 컷(Q1) 검증 행동</b> 신호.</div>
             </div>
           </div>
 
@@ -814,630 +720,523 @@
             <div class="six-c alert">
               <div class="six-p">
                 <img src="assets/cards/q1_real_matte.jpg" alt="Q1" />
-                <span class="tag-chip blk" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span>
-                <span class="tag-chip red" style="position:absolute;bottom:5px;right:5px;padding:2px 6px;font-size:9px;">🔍 19.6%</span>
+                <span class="char-pill" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span>
+                <span class="lime" style="position:absolute;bottom:5px;right:5px;font-size:9px;">🔍 19.6%</span>
               </div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q1 매트 블랙 다운</div>
+                <div style="font-size:10.5px;font-weight:700;">Q1 매트 블랙 다운</div>
                 <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;color:var(--red);">54.3%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:54.3%;background:var(--red);"></div></div>
+                  <div style="font-size:20px;font-weight:800;color:var(--red);">54.3%</div>
+                  <div class="bar-bg"><div class="bar-fg" style="--w:54.3%;background:var(--red);"></div></div>
                 </div>
               </div>
             </div>
 
             <div class="six-c">
-              <div class="six-p">
-                <img src="assets/cards/q2_ai_matte.jpg" alt="Q2" />
-                <span class="tag-chip red" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">AI</span>
-              </div>
+              <div class="six-p"><img src="assets/cards/q2_ai_matte.jpg" alt="Q2" /><span class="red-tag" style="position:absolute;top:5px;left:5px;font-size:9px;">AI</span></div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q2 차콜 울 하프코트</div>
-                <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;">97.9%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:97.9%;"></div></div>
-                </div>
+                <div style="font-size:10.5px;font-weight:700;">Q2 차콜 울 하프코트</div>
+                <div><div style="font-size:20px;font-weight:800;">97.9%</div><div class="bar-bg"><div class="bar-fg" style="--w:97.9%;"></div></div></div>
               </div>
             </div>
 
             <div class="six-c">
-              <div class="six-p">
-                <img src="assets/cards/q3_ai_fur.jpg" alt="Q3" />
-                <span class="tag-chip red" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">AI</span>
-              </div>
+              <div class="six-p"><img src="assets/cards/q3_ai_fur.jpg" alt="Q3" /><span class="red-tag" style="position:absolute;top:5px;left:5px;font-size:9px;">AI</span></div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q3 모카 시어링 퍼</div>
-                <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;">100%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:100%;"></div></div>
-                </div>
+                <div style="font-size:10.5px;font-weight:700;">Q3 모카 시어링 퍼</div>
+                <div><div style="font-size:20px;font-weight:800;">100%</div><div class="bar-bg"><div class="bar-fg" style="--w:100%;"></div></div></div>
               </div>
             </div>
 
             <div class="six-c">
-              <div class="six-p">
-                <img src="assets/cards/q4_real_fur.jpg" alt="Q4" />
-                <span class="tag-chip blk" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span>
-              </div>
+              <div class="six-p"><img src="assets/cards/q4_real_fur.jpg" alt="Q4" /><span class="char-pill" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span></div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q4 버터 크림 퍼</div>
-                <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;">95.7%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:95.7%;background:#52525B;"></div></div>
-                </div>
+                <div style="font-size:10.5px;font-weight:700;">Q4 버터 크림 퍼</div>
+                <div><div style="font-size:20px;font-weight:800;">95.7%</div><div class="bar-bg"><div class="bar-fg" style="--w:95.7%;background:#6B7280;"></div></div></div>
               </div>
             </div>
 
             <div class="six-c">
-              <div class="six-p">
-                <img src="assets/cards/q5_ai_duffle.jpg" alt="Q5" />
-                <span class="tag-chip red" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">AI</span>
-              </div>
+              <div class="six-p"><img src="assets/cards/q5_ai_duffle.jpg" alt="Q5" /><span class="red-tag" style="position:absolute;top:5px;left:5px;font-size:9px;">AI</span></div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q5 네이비 더플코트</div>
-                <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;">100%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:100%;"></div></div>
-                </div>
+                <div style="font-size:10.5px;font-weight:700;">Q5 네이비 더플코트</div>
+                <div><div style="font-size:20px;font-weight:800;">100%</div><div class="bar-bg"><div class="bar-fg" style="--w:100%;"></div></div></div>
               </div>
             </div>
 
             <div class="six-c">
               <div class="six-p">
                 <img src="assets/cards/q6_real_coat.jpg" alt="Q6" />
-                <span class="tag-chip blk" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span>
-                <span class="tag-chip" style="position:absolute;bottom:5px;right:5px;padding:2px 6px;font-size:9px;">🔍 6.4%</span>
+                <span class="char-pill" style="position:absolute;top:5px;left:5px;padding:2px 6px;font-size:9px;">REAL</span>
+                <span class="lime" style="position:absolute;bottom:5px;right:5px;font-size:9px;">🔍 6.4%</span>
               </div>
               <div class="six-b">
-                <div style="font-size:10.8px;font-weight:800;">Q6 차콜 후드 코트</div>
-                <div>
-                  <div class="disp" style="font-size:21px;font-weight:700;">83.0%</div>
-                  <div class="bar-track"><div class="bar-fill" style="--w:83%;background:#52525B;"></div></div>
-                </div>
+                <div style="font-size:10.5px;font-weight:700;">Q6 차콜 후드 코트</div>
+                <div><div style="font-size:20px;font-weight:800;">83.0%</div><div class="bar-bg"><div class="bar-fg" style="--w:83%;background:#6B7280;"></div></div></div>
               </div>
             </div>
           </div>
 
-          <div class="risk-strip anim d4">
-            <b>⚠️ Part 1 자극물 단점:</b>
-            <span>해상도(768×768)는 동일 통제했으나 AI 특유의 스튜디오 조명·광택이 판별 단서로 작용 가능 → <b>2차 실험은 동일 의류 실사-AI 페어 촬영 필요.</b></span>
+          <div class="risk-note anim d4">
+            <span class="red-tag">자극물 단점</span>
+            <span>768×768 화질은 균일화했으나 AI 특유의 조명·광택 단서가 잔존 가능 → <b>향후 동일 의류 실사-AI 페어 촬영으로 통제 강화 필요.</b></span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>STORY BRIDGE: 소비자가 AI를 의식하는 환경에서, ‘AI 표기’는 어떤 인과 효과를 낼까?</span>
-          <span>PART 1 RESULT</span>
-        </div>
+        <div class="v-foot"><span>07 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 8: PART 2 A/B CONTROL DESIGN ==================== -->
+      <!-- ==================== SLIDE 8: PART 2 A/B DESIGN (DECISIONS SPLIT) ==================== -->
       <section class="slide" data-slide="8">
-        <div class="edge-top">
-          <span>07 · PART 2 CAUSAL A/B TEST DESIGN</span>
-          <span>HOW WE ISOLATED THE CAUSAL EFFECT</span>
-          <span>08 / 13</span>
-        </div>
-        <div class="edge-right-vert">CONTROL vs TREATMENT</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">A/B TEST</span><span class="bot-w">DESIGN</span></div>
-              <div class="kr-lead">완료자 45명을 절반씩 무작위 배정 — 옷·사진은 100% 동일, <span style="color:var(--red);">‘AI 배지 유무’만 다르게 노출</span></div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">A/B Test<br/>Design</div>
+              <div class="v-kicker">07 · 완료자 45명 무작위 배정 — 옷·사진은 100% 동일, ‘AI 배지 유무’ 단 하나의 변수만 통제</div>
             </div>
-            <span class="tag-chip blk">A 22명(88건) vs B 23명(92건)</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="lime">CAUSAL CONTROL</span>
+              <span class="char-pill">A 22명(88건) vs B 23명(92건)</span>
+            </div>
           </div>
 
-          <div class="ab-grid anim d2">
-            <div class="ab-half">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="disp" style="font-size:22px;font-weight:700;">GROUP A · 통제군 (미표기)</span>
-                  <span class="tag-chip">N=22 · 88건 평가</span>
-                </div>
-                <div class="ab-2img">
+          <div class="anim d2" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0;">
+            <!-- Group A -->
+            <div style="display:flex;flex-direction:column;border:1px solid var(--line-soft);">
+              <div class="col-head-bar">
+                <span>GROUP A · 통제군 (AI 미표기)</span>
+                <span style="font-size:11px;color:#D1D5DB;">N=22 · 88건 평가</span>
+              </div>
+              <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                   <div class="ab-img-f"><img src="assets/cards/ab3_20s_mustang.jpg" alt="AB3 A" /></div>
                   <div class="ab-img-f"><img src="assets/cards/ab4_20s_mohair.jpg" alt="AB4 A" /></div>
                 </div>
-              </div>
-              <div style="border-top:1px solid var(--line-soft);padding-top:8px;font-size:11.8px;color:var(--gray-dark);line-height:1.45;">
-                <b>노출 조건:</b> 일반 쇼핑몰 상세페이지와 동일 (AI 모델 안내 없음)<br/>
-                <b>참여자 질문:</b> “이 사진만 보고 원단·핏을 믿고 구매할 의향이 있나요?”
+                <div style="font-size:12px;color:#374151;line-height:1.5;border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px;">
+                  • 기존 쇼핑몰 상세페이지와 동일 (AI 안내 없음)<br/>
+                  • 측정 문항: ① 원단·핏 신뢰(구매) ② 실물 의심 ③ 스타일 패스
+                </div>
               </div>
             </div>
 
-            <div class="ab-half right">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="disp" style="font-size:22px;font-weight:700;">GROUP B · 실험군 (AI 표기)</span>
-                  <span class="tag-chip red">N=23 · 92건 평가</span>
-                </div>
-                <div class="ab-2img">
+            <!-- Group B -->
+            <div style="display:flex;flex-direction:column;border:1.5px solid var(--charcoal);">
+              <div class="col-head-bar">
+                <span>GROUP B · 실험군 (AI 표기 노출)</span>
+                <span class="lime">N=23 · 92건 평가</span>
+              </div>
+              <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#FAFAFA;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                   <div class="ab-img-f">
                     <img src="assets/cards/ab3_20s_mustang.jpg" alt="AB3 B" />
-                    <span class="ai-pill-live">✦ AI 생성 모델 착용</span>
+                    <span class="ai-badge-live">✦ AI 생성 모델 착용</span>
                   </div>
                   <div class="ab-img-f">
                     <img src="assets/cards/ab4_20s_mohair.jpg" alt="AB4 B" />
-                    <span class="ai-pill-live">✦ AI 생성 모델 착용</span>
+                    <span class="ai-badge-live">✦ AI 생성 모델 착용</span>
                   </div>
                 </div>
-              </div>
-              <div style="border-top:1px solid var(--black);padding-top:8px;font-size:11.8px;color:var(--black);line-height:1.45;">
-                <b>노출 조건:</b> 좌상단 <b>‘✦ AI 생성 모델 착용’</b> 배지 + 투명성 안내 문구 고정<br/>
-                <b>무작위 검증:</b> Part 1 기초 감별률 A <b>89.4%</b> vs B <b>89.1%</b> (p=0.95 균형)
+                <div style="font-size:12px;color:var(--charcoal);line-height:1.5;border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px;">
+                  • 좌상단 <b>‘✦ AI 생성 모델 착용’</b> 배지 + 투명성 안내 고정<br/>
+                  • 무작위 균형 검증: 기초 감별력 A <b>89.4%</b> vs B <b>89.1%</b> (p=0.95)
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="risk-strip anim d3">
-            <b>⚠️ A/B 설계 단점(프라이밍):</b>
-            <span>Part 1 퀴즈 직후 Part 2를 진행해 A군도 이미 경계심이 높은 상태 → 그럼에도 B군 불신이 더 뛴다면 <b>보수적 조건에서도 입증된 강력한 효과</b>.</span>
+          <div class="risk-note anim d3">
+            <span class="red-tag">설계 단점</span>
+            <span>Part 1 블라인드 퀴즈 직후 진행되어 A군도 경계심이 높은 상태(프라이밍) → <b>그럼에도 B군 불신이 더 뛴다면 보수적 조건에서 입증된 강한 효과.</b></span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>MATTE (AB1 울코트 · AB2 숏푸퍼) × TEXTURE (AB3 스웨이드 · AB4 모헤어)</span>
-          <span>CAUSAL DESIGN</span>
-        </div>
+        <div class="v-foot"><span>08 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
       <!-- ==================== SLIDE 9: PART 2 CORE A/B RESULT ==================== -->
-      <section class="slide dark" data-slide="9">
-        <div class="edge-top">
-          <span>08 · PART 2 CORE A/B RESULT</span>
-          <span>STATISTICALLY SIGNIFICANT (p &lt; 0.05)</span>
-          <span>09 / 13</span>
-        </div>
-        <div class="edge-right-vert">CAUSAL IMPACT PROVEN</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">A/B</span><span class="bot-w">ESTIMATE</span></div>
-              <div class="kr-lead">결과: AI 배지 하나에 <span style="color:#F87171;">원단 불신 +16.6%p · 구매신뢰 -71.1%</span> 급락 입증 (가설 H1 채택)</div>
+      <section class="slide" data-slide="9">
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">A/B Test<br/>Core Result</div>
+              <div class="v-kicker">08 · AI 배지 하나로 원단 불신 +16.6%p · 구매신뢰 -71.1% 급락 입증 (가설 H1 채택)</div>
             </div>
-            <span class="tag-chip red">핵심 3대 지표 전원 p &lt; 0.05 ★</span>
-          </div>
-
-          <div class="anim d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px;">
-            <div class="mono-box" style="border-color:var(--red);">
-              <div style="font-size:10.5px;font-weight:700;color:#F87171;">원단·핏 의심률 (실물과 다를 것)</div>
-              <div class="disp" style="font-size:40px;font-weight:700;color:#FFF;line-height:1.05;margin:3px 0;">+16.6%p</div>
-              <div style="font-size:11px;color:#D4D4D8;">A 43.2% → B 59.8% (z=+2.23, <b style="color:#F87171;">p=0.0259</b>)</div>
-            </div>
-            <div class="mono-box" style="border-color:var(--red);">
-              <div style="font-size:10.5px;font-weight:700;color:#F87171;">구매·신뢰 의향 (믿고 구매 가능)</div>
-              <div class="disp" style="font-size:40px;font-weight:700;color:#FFF;line-height:1.05;margin:3px 0;">-71.1%</div>
-              <div style="font-size:11px;color:#D4D4D8;">A 11.4% → B 3.3% (-8.1%p, <b style="color:#F87171;">p=0.0358</b>)</div>
-            </div>
-            <div class="mono-box">
-              <div style="font-size:10.5px;font-weight:700;color:#A1A1AA;">유저 단위 신뢰점수 (0~2점, N=45)</div>
-              <div class="disp" style="font-size:40px;font-weight:700;color:#FFF;line-height:1.05;margin:3px 0;">-0.247</div>
-              <div style="font-size:11px;color:#D4D4D8;">A 0.682 → B 0.435 (t=-2.08, <b style="color:#FFF;">p=0.0380</b>)</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="lime">STATISTICALLY SIGNIFICANT</span>
+              <span class="red-tag">핵심 3대 지표 p &lt; 0.05 ★</span>
             </div>
           </div>
 
-          <div class="anim d3" style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px;flex:1;min-height:0;">
-            <div class="mono-box" style="display:flex;flex-direction:column;justify-content:center;">
-              <div class="gb-pair">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
-                  <span>⚠️ 원단·핏 의심 (실물 차이 우려)</span><span style="color:#F87171;">+16.6%p (p=0.026)</span>
+          <!-- Point Budget KPI Row -->
+          <div class="anim d2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:14px;">
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">원단·핏 의심률</span>
+                <div class="b-dark-bar red">+16.6%p <span style="font-size:13px;font-weight:500;">(p=0.0259)</span></div>
+              </div>
+              <div class="b-note">A안 43.2% → B안 <b>59.8%</b> (z=+2.23 유의)</div>
+            </div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">구매·신뢰 의향</span>
+                <div class="b-dark-bar red">-71.1% <span style="font-size:13px;font-weight:500;">(p=0.0358)</span></div>
+              </div>
+              <div class="b-note">A안 11.4% → B안 <b>3.3%</b> (-8.1%p 유의)</div>
+            </div>
+            <div class="b-item">
+              <div class="b-pill-wrap">
+                <span class="lime b-lime-top">유저 단위 신뢰점수 (N=45)</span>
+                <div class="b-dark-bar">-0.247 <span style="font-size:13px;font-weight:500;color:var(--lime);">(p=0.0380)</span></div>
+              </div>
+              <div class="b-note">A안 0.682 → B안 <b>0.435</b> (t=-2.08 보수 검정 통과)</div>
+            </div>
+          </div>
+
+          <div class="anim d3" style="display:grid;grid-template-columns:1.15fr 1fr;gap:22px;flex:1;min-height:0;">
+            <!-- Left: Animated Bars -->
+            <div style="border:1px solid var(--line-soft);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:13px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+                  <span>⚠️ 원단·핏 의심 (실물 차이 우려)</span><span style="color:var(--red);">+16.6%p (p=0.026)</span>
                 </div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#A1A1AA;">A 미표기</span><div class="gb-tr"><div class="gb-fi" style="--w:43.2%;background:#71717A;"></div></div><span style="text-align:right;font-size:11.5px;font-weight:700;">43.2%</span></div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#F87171;font-weight:800;">B AI표기</span><div class="gb-tr"><div class="gb-fi" style="--w:59.8%;background:var(--red);"></div></div><span style="text-align:right;font-size:11.5px;font-weight:800;color:#F87171;">59.8%</span></div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:10.5px;color:var(--muted);">A 미표기</span>
+                  <div class="bar-bg" style="height:14px;"><div class="bar-fg" style="--w:43.2%;background:#6B7280;"></div></div>
+                  <span style="text-align:right;font-size:11.5px;font-weight:700;">43.2%</span>
+                </div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;">
+                  <span style="font-size:10.5px;color:var(--red);font-weight:700;">B AI표기</span>
+                  <div class="bar-bg" style="height:14px;"><div class="bar-fg" style="--w:59.8%;background:var(--red);"></div></div>
+                  <span style="text-align:right;font-size:11.5px;font-weight:800;color:var(--red);">59.8%</span>
+                </div>
               </div>
 
-              <div class="gb-pair">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
-                  <span>✅ 구매·신뢰 의향 (원단 신뢰)</span><span style="color:#F87171;">-8.1%p (p=0.036)</span>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+                  <span>✅ 구매·신뢰 의향 (원단 신뢰)</span><span style="color:var(--red);">-8.1%p (p=0.036)</span>
                 </div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#A1A1AA;">A 미표기</span><div class="gb-tr"><div class="gb-fi" style="--w:34%;background:#FFFFFF;"></div></div><span style="text-align:right;font-size:11.5px;font-weight:700;">11.4%</span></div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#F87171;font-weight:800;">B AI표기</span><div class="gb-tr"><div class="gb-fi" style="--w:10%;background:var(--red);"></div></div><span style="text-align:right;font-size:11.5px;font-weight:800;color:#F87171;">3.3%</span></div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:10.5px;color:var(--muted);">A 미표기</span>
+                  <div class="bar-bg" style="height:14px;"><div class="bar-fg" style="--w:34%;background:var(--charcoal);"></div></div>
+                  <span style="text-align:right;font-size:11.5px;font-weight:700;">11.4%</span>
+                </div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;">
+                  <span style="font-size:10.5px;color:var(--red);font-weight:700;">B AI표기</span>
+                  <div class="bar-bg" style="height:14px;"><div class="bar-fg" style="--w:10%;background:var(--red);"></div></div>
+                  <span style="text-align:right;font-size:11.5px;font-weight:800;color:var(--red);">3.3%</span>
+                </div>
               </div>
 
-              <div class="gb-pair" style="margin-bottom:0;">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
-                  <span>➖ 스타일 취향 패스</span><span style="color:#A1A1AA;">-8.5%p (비유의)</span>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+                  <span>➖ 스타일 취향 패스</span><span style="color:var(--muted);">-8.5%p (비유의)</span>
                 </div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#A1A1AA;">A 미표기</span><div class="gb-tr"><div class="gb-fi" style="--w:45.5%;background:#52525B;"></div></div><span style="text-align:right;font-size:11.5px;font-weight:700;">45.5%</span></div>
-                <div class="gb-r"><span style="font-size:10.5px;color:#A1A1AA;">B AI표기</span><div class="gb-tr"><div class="gb-fi" style="--w:37%;background:#3F3F46;"></div></div><span style="text-align:right;font-size:11.5px;font-weight:700;">37.0%</span></div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:10.5px;color:var(--muted);">A 미표기</span>
+                  <div class="bar-bg" style="height:12px;"><div class="bar-fg" style="--w:45.5%;background:#9CA3AF;"></div></div>
+                  <span style="text-align:right;font-size:11px;font-weight:600;">45.5%</span>
+                </div>
+                <div style="display:grid;grid-template-columns:68px 1fr 48px;gap:8px;align-items:center;">
+                  <span style="font-size:10.5px;color:var(--muted);">B AI표기</span>
+                  <div class="bar-bg" style="height:12px;"><div class="bar-fg" style="--w:37%;background:#D1D5DB;"></div></div>
+                  <span style="text-align:right;font-size:11px;font-weight:600;">37.0%</span>
+                </div>
               </div>
             </div>
 
-            <div class="mono-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-              <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#A1A1AA;">4/4 전 의류에서 B안 원단 의심 일관 상승</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:6px 0;flex:1;">
-                <div style="display:flex;gap:8px;align-items:center;border:1px solid #27272A;padding:7px;">
+            <!-- Right: 4-Card Consistency Photo Grid -->
+            <div style="border:1px solid var(--line-soft);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11.5px;font-weight:800;">의류 4벌 전원 B안 원단 의심 상승</span>
+                <span class="lime">4/4 일관 패턴</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0;flex:1;">
+                <div style="display:flex;gap:8px;align-items:center;border:1px solid var(--line-soft);padding:7px;">
                   <img src="assets/cards/ab1_20s_hood_coat.jpg" alt="" style="width:52px;height:52px;object-fit:cover;" />
-                  <div><div style="font-size:10.5px;font-weight:700;">AB1 울코트</div><div class="disp" style="font-size:19px;color:#D4D4D8;">+6.7%p</div><div style="font-size:9.5px;color:#71717A;">45.5→52.2%</div></div>
+                  <div><div style="font-size:10.5px;font-weight:700;">AB1 울코트</div><div style="font-size:16px;font-weight:800;">+6.7%p</div><div style="font-size:9.5px;color:var(--muted);">45.5→52.2%</div></div>
                 </div>
-                <div style="display:flex;gap:8px;align-items:center;border:1px solid #27272A;padding:7px;">
+                <div style="display:flex;gap:8px;align-items:center;border:1px solid var(--line-soft);padding:7px;">
                   <img src="assets/cards/ab2_20s_puffer.jpg" alt="" style="width:52px;height:52px;object-fit:cover;" />
-                  <div><div style="font-size:10.5px;font-weight:700;">AB2 숏푸퍼</div><div class="disp" style="font-size:19px;color:#F87171;">+24.7%p</div><div style="font-size:9.5px;color:#71717A;">31.8→56.5%</div></div>
+                  <div><div style="font-size:10.5px;font-weight:700;">AB2 숏푸퍼</div><div style="font-size:16px;font-weight:800;color:var(--red);">+24.7%p</div><div style="font-size:9.5px;color:var(--muted);">31.8→56.5%</div></div>
                 </div>
-                <div style="display:flex;gap:8px;align-items:center;border:1px solid var(--red);padding:7px;">
+                <div style="display:flex;gap:8px;align-items:center;border:1.5px solid var(--red);background:var(--red-soft);padding:7px;">
                   <img src="assets/cards/ab3_20s_mustang.jpg" alt="" style="width:52px;height:52px;object-fit:cover;" />
-                  <div><div style="font-size:10.5px;font-weight:700;">AB3 무스탕</div><div class="disp" style="font-size:19px;color:#F87171;">+19.8%p</div><div style="font-size:9.5px;color:#F87171;">의심 65.2%</div></div>
+                  <div><div style="font-size:10.5px;font-weight:700;">AB3 무스탕</div><div style="font-size:16px;font-weight:800;color:var(--red);">+19.8%p</div><div style="font-size:9.5px;color:var(--red);">의심 65.2%</div></div>
                 </div>
-                <div style="display:flex;gap:8px;align-items:center;border:1px solid var(--red);padding:7px;">
+                <div style="display:flex;gap:8px;align-items:center;border:1.5px solid var(--red);background:var(--red-soft);padding:7px;">
                   <img src="assets/cards/ab4_20s_mohair.jpg" alt="" style="width:52px;height:52px;object-fit:cover;" />
-                  <div><div style="font-size:10.5px;font-weight:700;">AB4 모헤어</div><div class="disp" style="font-size:19px;color:#F87171;">+15.2%p</div><div style="font-size:9.5px;color:#F87171;">의심 65.2%</div></div>
+                  <div><div style="font-size:10.5px;font-weight:700;">AB4 모헤어</div><div style="font-size:16px;font-weight:800;color:var(--red);">+15.2%p</div><div style="font-size:9.5px;color:var(--red);">의심 65.2%</div></div>
                 </div>
               </div>
-              <div style="font-size:10.5px;color:#A1A1AA;">※ Part 1 정답률 × 의심률 상관 r=-0.06 → 개인 실력 무관, 순수 AI 표기 인과</div>
+              <div style="font-size:10.5px;color:var(--muted);">※ Part 1 정답률 × 의심률 상관 r=-0.06 (개인 실력 무관, 순수 AI 표기 인과)</div>
             </div>
           </div>
 
-          <div class="risk-strip anim d4">
-            <b>⚠️ 분석 단계 단점 보완:</b>
-            <span>180건 평가는 45명의 반복측정 → 카드 단위 z-검정의 과대추정을 막기 위해 <b>유저 단위 t-검정(p=0.0380)</b>을 병행 통과해 강건성 확보.</span>
+          <div class="risk-note anim d4">
+            <span class="red-tag">검정 보완</span>
+            <span>180건은 45명 반복측정 → 카드 단위 z-검정 과대추정 우려를 해소하기 위해 <b>유저 단위 t-검정(p=0.0380)</b>을 병행 통과.</span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>HYPOTHESIS H1 CONFIRMED · BOTH CARD-LEVEL &amp; USER-LEVEL p &lt; 0.05</span>
-          <span>CORE A/B RESULT</span>
-        </div>
+        <div class="v-foot"><span>09 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 10: TEXTILE CASE STUDY ==================== -->
+      <!-- ==================== SLIDE 10: TEXTILE DEEP DIVE ==================== -->
       <section class="slide" data-slide="10">
-        <div class="edge-top">
-          <span>09 · CLOTHING &amp; TEXTILES DEEP DIVE (가설 H2 검증)</span>
-          <span>MATTE BASIC vs TEXTURE SENSITIVE</span>
-          <span>10 / 13</span>
-        </div>
-        <div class="edge-right-vert">CONVERGENCE WITH KAGGLE</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">CASE</span><span class="bot-w">STUDY</span></div>
-              <div class="kr-lead">소재가 운명을 가름 — 스웨이드·모헤어 구매신뢰 <span style="color:var(--red);">13.6% → 2.2% (p=0.042★)</span> (가설 H2 채택)</div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Textile<br/>Case Study</div>
+              <div class="v-kicker">09 · 의류학 핵심 검증(H2) — 매트 기본 소재 vs 질감 민감 소재의 극명한 온도차</div>
             </div>
-            <svg class="slash-icon" viewBox="0 0 64 52" fill="none">
-              <rect x="26" y="4" width="10" height="44" rx="5" transform="rotate(34 26 4)" stroke="#0A0A0A" stroke-width="1.4"/>
-              <rect x="44" y="4" width="10" height="44" rx="5" transform="rotate(34 44 4)" stroke="#DC2626" stroke-width="1.4"/>
-            </svg>
+            <div class="v-lead">
+              스웨이드·모헤어 구매신뢰 <span style="color:var(--red);">13.6% → 2.2% (p=0.042★)</span><br/>
+              <span style="color:var(--muted);font-weight:500;">Kaggle 스웨터 불만 2.8배↑와 완벽 수렴</span>
+            </div>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0;">
-            <div class="mono-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <span class="disp" style="font-size:20px;font-weight:700;">01 · MATTE BASIC (매트 기본)</span>
-                  <span class="tag-chip">구매타격 비유의 (p=0.367)</span>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                  <div style="position:relative;aspect-ratio:1/0.82;border:1px solid var(--black);overflow:hidden;">
-                    <img src="assets/cards/ab1_20s_hood_coat.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;" />
-                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,10,0.82);color:#FFF;padding:5px 8px;font-size:10px;font-weight:700;">AB1 매트 울 하프코트</div>
-                  </div>
-                  <div style="position:relative;aspect-ratio:1/0.82;border:1px solid var(--black);overflow:hidden;">
-                    <img src="assets/cards/ab2_20s_puffer.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;" />
-                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,10,0.82);color:#FFF;padding:5px 8px;font-size:10px;font-weight:700;">AB2 매트 나일론 숏푸퍼</div>
-                  </div>
-                </div>
+          <div class="anim d2" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0;">
+            <!-- Matte -->
+            <div style="border:1px solid var(--line-soft);display:flex;flex-direction:column;">
+              <div class="col-head-bar">
+                <span>01 · 매트 기본 소재 (Matte Basic)</span>
+                <span style="font-size:10.5px;color:#D1D5DB;">구매타격 비유의 (p=0.367)</span>
               </div>
-              <div style="background:var(--fog);padding:10px 13px;margin-top:8px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-                  <div><span style="font-size:10px;color:var(--gray-mid);font-weight:700;">구매·신뢰</span><div class="disp" style="font-size:22px;font-weight:700;">9.1% → 4.3%</div></div>
-                  <div style="text-align:right;"><span style="font-size:10px;color:var(--gray-mid);font-weight:700;">원단 의심</span><div class="disp" style="font-size:22px;font-weight:700;">38.6% → 54.3%</div></div>
+              <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="ab-img-f" style="aspect-ratio:1/0.86;">
+                    <img src="assets/cards/ab1_20s_hood_coat.jpg" alt="" />
+                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(35,35,35,0.84);color:#FFF;padding:5px 8px;font-size:10.5px;font-weight:700;">AB1 매트 울 하프코트</div>
+                  </div>
+                  <div class="ab-img-f" style="aspect-ratio:1/0.86;">
+                    <img src="assets/cards/ab2_20s_puffer.jpg" alt="" />
+                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(35,35,35,0.84);color:#FFF;padding:5px 8px;font-size:10.5px;font-weight:700;">AB2 매트 나일론 숏푸퍼</div>
+                  </div>
                 </div>
-                <div style="font-size:11.2px;color:var(--gray-dark);border-top:1px solid var(--fog-dark);padding-top:5px;">
-                  <b>Kaggle 재킷(원단 불만 5.9%)과 일치:</b> 무광 평직·다운은 실루엣 예측이 쉬워 AI 도입 완충 효과.
+                <div style="background:#F9FAFB;padding:11px 13px;margin-top:10px;border-top:1px solid var(--line-soft);">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                    <div><span class="lime">구매·신뢰</span><div style="font-size:19px;font-weight:800;margin-top:3px;">9.1% → 4.3%</div></div>
+                    <div style="text-align:right;"><span class="lime">원단 의심</span><div style="font-size:19px;font-weight:800;margin-top:3px;">38.6% → 54.3%</div></div>
+                  </div>
+                  <div style="font-size:11.2px;color:#374151;"><b>Kaggle 재킷(불만 5.9%)과 일치:</b> 무광 평직·다운은 실루엣 예측 용이 → AI 도입 저항 상대적 완화.</div>
                 </div>
               </div>
             </div>
 
-            <div class="mono-box" style="border:2px solid var(--red);display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <span class="disp" style="font-size:20px;font-weight:700;color:var(--red);">02 · TEXTURE SENSITIVE (질감 민감)</span>
-                  <span class="tag-chip red">구매신뢰 유의 붕괴 (p=0.042★)</span>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                  <div style="position:relative;aspect-ratio:1/0.82;border:1px solid var(--red);overflow:hidden;">
-                    <img src="assets/cards/ab3_20s_mustang.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;" />
-                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(220,38,38,0.9);color:#FFF;padding:5px 8px;font-size:10px;font-weight:700;">AB3 스웨이드 (B안 구매 0.0%!)</div>
-                  </div>
-                  <div style="position:relative;aspect-ratio:1/0.82;border:1px solid var(--red);overflow:hidden;">
-                    <img src="assets/cards/ab4_20s_mohair.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;" />
-                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(220,38,38,0.9);color:#FFF;padding:5px 8px;font-size:10px;font-weight:700;">AB4 모헤어 (의심 65.2%)</div>
-                  </div>
-                </div>
+            <!-- Texture -->
+            <div style="border:1.5px solid var(--red);display:flex;flex-direction:column;">
+              <div class="col-head-bar red">
+                <span>02 · 질감 민감 소재 (Texture Sensitive)</span>
+                <span class="lime">구매신뢰 유의 붕괴 p=0.042★</span>
               </div>
-              <div style="background:var(--red-soft);padding:10px 13px;margin-top:8px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-                  <div><span style="font-size:10px;color:var(--red);font-weight:700;">구매·신뢰</span><div class="disp" style="font-size:22px;font-weight:700;color:var(--red);">13.6% → 2.2%</div></div>
-                  <div style="text-align:right;"><span style="font-size:10px;color:var(--red);font-weight:700;">원단 의심</span><div class="disp" style="font-size:22px;font-weight:700;color:var(--red);">47.7% → 65.2%</div></div>
+              <div style="padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#FFFDFD;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="ab-img-f" style="aspect-ratio:1/0.86;border-color:#FCA5A5;">
+                    <img src="assets/cards/ab3_20s_mustang.jpg" alt="" />
+                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(220,38,38,0.9);color:#FFF;padding:5px 8px;font-size:10.5px;font-weight:700;">AB3 스웨이드 (B안 구매 0.0%!)</div>
+                  </div>
+                  <div class="ab-img-f" style="aspect-ratio:1/0.86;border-color:#FCA5A5;">
+                    <img src="assets/cards/ab4_20s_mohair.jpg" alt="" />
+                    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(220,38,38,0.9);color:#FFF;padding:5px 8px;font-size:10.5px;font-weight:700;">AB4 모헤어 (의심 65.2%)</div>
+                  </div>
                 </div>
-                <div style="font-size:11.2px;color:var(--black);border-top:1px solid #FCA5A5;padding-top:5px;">
-                  <b>Kaggle 스웨터(원단 불만 16.6% · 2.8배↑)와 수렴:</b> 기모·스웨이드 결은 <b>AI 단독 컷 치명적</b>.
+                <div style="background:var(--red-soft);padding:11px 13px;margin-top:10px;border-top:1px solid #FCA5A5;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                    <div><span class="red-tag">구매·신뢰</span><div style="font-size:19px;font-weight:800;color:var(--red);margin-top:3px;">13.6% → 2.2%</div></div>
+                    <div style="text-align:right;"><span class="red-tag">원단 의심</span><div style="font-size:19px;font-weight:800;color:var(--red);margin-top:3px;">47.7% → 65.2%</div></div>
+                  </div>
+                  <div style="font-size:11.2px;color:var(--ink);"><b>Kaggle 스웨터(불만 16.6%·2.8배↑)와 수렴:</b> 기모·스웨이드 결은 <b>AI 단독 컷 치명적</b>.</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="risk-strip anim d3">
-            <b>⚠️ 소재 비교 단점:</b>
-            <span>소재군당 자극물 2벌(N=45)로 소표본 → 매트군의 비유의(p=0.367)는 ‘무영향’ 단정 대신 ‘상대적 완화’로 신중 해석.</span>
+          <div class="risk-note anim d3">
+            <span class="red-tag">소재 비교 단점</span>
+            <span>소재군당 자극물 2벌(N=45) 소표본 → 매트군의 비유의(p=0.367)는 ‘무영향’ 단정이 아닌 ‘상대적 완충’으로 신중 해석.</span>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>KAGGLE MACRO CORRELATION + LIVE A/B CAUSALITY PERFECT CONVERGENCE</span>
-          <span>FABRIC MATTERS</span>
-        </div>
+        <div class="v-foot"><span>10 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 11: END-TO-END WEAKNESS & AUDIT ==================== -->
+      <!-- ==================== SLIDE 11: 4-STAGE AUDIT (CR-VISITE TABLE) ==================== -->
       <section class="slide" data-slide="11">
-        <div class="edge-top">
-          <span>10 · END-TO-END WEAKNESS &amp; AI CRITIC AUDIT</span>
-          <span>ALL 4 STAGES CRITICALLY REVIEWED</span>
-          <span>11 / 13</span>
-        </div>
-        <div class="edge-right-vert">SELF-AUDIT ACROSS ALL STAGES</div>
-
-        <div class="body-pad">
-          <div class="head-row anim d1">
-            <div>
-              <div class="overlap-title"><span class="top-w">CRITICAL</span><span class="bot-w">AUDIT</span></div>
-              <div class="kr-lead">전 진행과정(자료수집 → 실험설계 → 통계검정 → 표본운영)의 단점 총점검 및 방어 논리</div>
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">Critical Audit<br/>by Stage</div>
+              <div class="v-kicker">10 · 모든 진행과정(수집 → 설계 → 통계 → 표본)의 단점 점검 및 AI 비평가 방어 검증</div>
             </div>
-            <span class="tag-chip blk">AI Devil's Advocate 검증 완료</span>
+            <span class="lime">AI DEVIL'S ADVOCATE VERIFIED</span>
           </div>
 
-          <div class="arch-2x2 anim d2">
-            <div class="arch-cell">
-              <div>
-                <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
-                  <span class="num-dot">01</span>
-                  <span style="font-size:13.5px;font-weight:800;">[자료수집 단점] Kaggle 편향 &amp; 자극물 조명 단서</span>
-                </div>
-                <div style="font-size:11.8px;color:var(--gray-mid);line-height:1.48;">
-                  Kaggle은 해외 중년층 비중 높고 AI 태그 부재. 웹 실험 자극물은 해상도 통제에도 AI 스튜디오 광택 단서 잔존.
-                </div>
-              </div>
-              <div style="border-left:3px solid var(--black);padding-left:10px;font-size:11.3px;font-weight:700;line-height:1.42;">
-                보완: Kaggle은 ‘소재별 원단 불신’ 배경 근거로 한정하고, 후속 실험은 동일 의류 실사-AI 페어 촬영 적용.
-              </div>
-            </div>
-
-            <div class="arch-cell shaded">
-              <div>
-                <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
-                  <span class="num-dot">02</span>
-                  <span style="font-size:13.5px;font-weight:800;">[실험설계 단점] Part 1→2 프라이밍 편향</span>
-                </div>
-                <div style="font-size:11.8px;color:var(--gray-dark);line-height:1.48;">
-                  AI 판별 퀴즈 직후 A/B 평가 진입으로 통제군(A)마저 AI 의심 레이더가 켜져 A군 신뢰(11.4%)도 낮게 형성.
-                </div>
-              </div>
-              <div style="border-left:3px solid var(--black);padding-left:10px;font-size:11.3px;font-weight:700;line-height:1.42;">
-                보완: 이미 경계심이 높은 보수적 조건에서도 배지 효과(+16.6%p) 유의 관측. 2차 실험은 퀴즈·A/B 독립 분리.
-              </div>
-            </div>
-
-            <div class="arch-cell shaded">
-              <div>
-                <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
-                  <span class="num-dot red">03</span>
-                  <span style="font-size:13.5px;font-weight:800;">[통계검정 단점] 이상치 마스킹 &amp; 반복측정 군집화</span>
-                </div>
-                <div style="font-size:11.8px;color:var(--gray-dark);line-height:1.48;">
-                  746.5초 극단치가 Z-score를 왜곡(마스킹)하고, 180건은 45명 반복 응답이라 카드 z-검정이 p값을 과대추정할 위험.
-                </div>
-              </div>
-              <div style="border-left:3px solid var(--red);padding-left:10px;font-size:11.3px;font-weight:700;line-height:1.42;">
-                보완: IQR 제외 민감도(N=40, +15.0%p) 일관성 확인 + <b>유저 단위 t-검정(p=0.0380)</b> 병행 통과.
-              </div>
-            </div>
-
-            <div class="arch-cell">
-              <div>
-                <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
-                  <span class="num-dot">04</span>
-                  <span style="font-size:13.5px;font-weight:800;">[운영·표본 단점] 소표본(N=45)·공유율 2.2%·역인과</span>
-                </div>
-                <div style="font-size:11.8px;color:var(--gray-mid);line-height:1.48;">
-                  20대 파일럿 일반화 한계, 결과 공유 저조(2.2%), 확대 정답률(50%)을 역효과로 오해할 역인과 함정.
-                </div>
-              </div>
-              <div style="border-left:3px solid var(--black);padding-left:10px;font-size:11.3px;font-weight:700;line-height:1.42;">
-                보완: 확대는 고난도 카드 검증 신호(선택 편향)로 정확 해석. 다연령 N≥200 확장 및 공유 인센티브 재설계.
-              </div>
-            </div>
+          <div class="anim d2" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <table class="v-table">
+              <thead>
+                <tr>
+                  <th style="width:15%;">진행 단계</th>
+                  <th style="width:33%;">발견된 단점 · 리스크 (AI 비평가 지적)</th>
+                  <th style="width:41%;">통계적 · 설계적 보완 및 방어 논리</th>
+                  <th style="width:11%;text-align:center;">상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>01. 자료수집</b><br/><span style="font-size:10.5px;color:var(--muted);">Kaggle &amp; 자극물</span></td>
+                  <td>Kaggle은 해외 중년층 중심이며 AI 변수 부재. 실험 사진은 해상도 통제에도 AI 조명 광택 단서 잔존.</td>
+                  <td>Kaggle은 ‘소재별 원단 불신’ 배경 근거로 한정하고, 2차 실험은 <b>동일 의류 실사-AI 페어 촬영</b> 적용.</td>
+                  <td style="text-align:center;"><span class="lime pill">보완설계</span></td>
+                </tr>
+                <tr>
+                  <td><b>02. 실험설계</b><br/><span style="font-size:10.5px;color:var(--muted);">Part 1 → Part 2</span></td>
+                  <td>블라인드 퀴즈 직후 A/B 진행으로 통제군(A)까지 경계심이 높아진 <b>프라이밍 편향</b> 가능.</td>
+                  <td>이미 경계심이 높은 <b>보수적 조건에서도 배지 효과(+16.6%p) 유의</b> 관측. 2차 실험은 퀴즈·A/B 독립 분리.</td>
+                  <td style="text-align:center;"><span class="lime pill">OK</span></td>
+                </tr>
+                <tr>
+                  <td><b>03. 통계검정</b><br/><span style="font-size:10.5px;color:var(--muted);">이상치 &amp; 군집화</span></td>
+                  <td>746.5초 극단치 마스킹으로 Z(1건) vs IQR(5건) 불일치. 180건은 45명 반복측정으로 z-검정 과대추정 위험.</td>
+                  <td>IQR 제외 민감도(N=40, +15.0%p) 일관 확인 + <b>유저 단위 평균 점수 t-검정(p=0.0380)</b> 병행 통과.</td>
+                  <td style="text-align:center;"><span class="lime pill">VERIFIED</span></td>
+                </tr>
+                <tr>
+                  <td><b>04. 표본·운영</b><br/><span style="font-size:10.5px;color:var(--muted);">N=45 · 리텐션</span></td>
+                  <td>20대 지인 파일럿 일반화 한계, 공유율 2.2% 저조, 확대 정답률(50%)을 역효과로 오독할 역인과 함정.</td>
+                  <td>확대는 고난도 카드 검증 행동(선택 편향)으로 해석. 향후 <b>다연령 N≥200</b> 확장 및 공유 카드 인센티브 도입.</td>
+                  <td style="text-align:center;"><span class="lime pill">로드맵</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>TRANSPARENT WEAKNESS DISCLOSURE INCREASES SCIENTIFIC CREDIBILITY</span>
-          <span>4-STAGE AUDIT</span>
-        </div>
+        <div class="v-foot"><span>11 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 12: IF-THEN CONTINGENCY PLAYBOOK & VARIANT C ==================== -->
-      <section class="slide dark" data-slide="12">
-        <div class="edge-top">
-          <span>11 · IF-THEN CONTINGENCY PLAYBOOK &amp; VARIANT C</span>
-          <span>PROBLEM → ACTIONABLE SOLUTION ROADMAP</span>
-          <span>12 / 13</span>
-        </div>
-        <div class="edge-right-vert">DECISION PLAYBOOK</div>
-
-        <div class="body-pad" style="justify-content:space-between;">
-          <div class="head-row anim d1" style="margin-bottom:8px;">
-            <div>
-              <div class="overlap-title"><span class="top-w">IF → THEN</span><span class="bot-w">SOLUTIONS</span></div>
-              <div class="kr-lead">문제 발생 시 대응 방안: <span style="color:#F87171;">AI를 숨기지 말고 실물 원단 접사(C안)로 증명하라</span></div>
+      <!-- ==================== SLIDE 12: IF-THEN SOLUTIONS (QUESTIONS OUVERTES + MACRO) ==================== -->
+      <section class="slide" data-slide="12">
+        <div class="v-pad">
+          <div class="v-head anim d1">
+            <div class="v-title-wrap">
+              <div class="v-title">If → Then<br/>Solutions</div>
+              <div class="v-kicker">11 · 이런 문제가 생길 시 이런 해결방법을 적용 — 조건부 대응 시나리오 &amp; C안 원단 접사</div>
             </div>
-            <span class="tag-chip red">2차 A/B(C안) 조건부 해결 시나리오</span>
+            <div class="v-lead">
+              결론: AI를 숨기지 말고 <span style="color:var(--red);">실물 원단으로 증명</span><br/>
+              <span style="color:var(--muted);font-weight:500;">2차 A/B(Variant C) 실행안 제안</span>
+            </div>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1.35fr 0.9fr;gap:18px;flex:1;min-height:0;">
-            <!-- Left: 4 Explicit IF -> THEN Contingency Scenarios -->
-            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
-              <div class="ifthen-row hi">
-                <div>
-                  <span class="tag-chip red" style="font-size:9.5px;padding:2px 7px;">IF ① 실측 문제</span>
-                  <div style="font-size:12px;font-weight:800;margin-top:4px;">AI 표기 시 원단 불신 급증 (+16.6%p)</div>
-                  <div style="font-size:10.5px;color:#A1A1AA;">구매 신뢰 -71% 하락 발생</div>
-                </div>
-                <div class="disp" style="font-size:18px;color:#F87171;text-align:center;">→</div>
-                <div>
-                  <div style="font-size:11.5px;font-weight:800;color:#FFF;">THEN · 2차 A/B(C안) 원단 접사 병치</div>
-                  <div style="font-size:10.8px;color:#D4D4D8;margin-top:2px;">‘AI 표기’ 바로 옆에 <b>실물 원단 클로즈업 스와이프</b> 고정 → 불신률 59.8%→40%대 방어 검증.</div>
-                </div>
+          <div class="anim d2" style="display:grid;grid-template-columns:1.45fr 0.85fr;gap:24px;flex:1;min-height:0;">
+            <!-- Left: Maison du Vallon Horizontal Hairline Guide Rows -->
+            <div style="display:flex;flex-direction:column;justify-content:center;">
+              <div class="q-row">
+                <div><span class="red-tag">IF ① 실측 문제</span><div style="font-size:11.5px;font-weight:800;margin-top:4px;">AI 표기 시 불신 급증</div></div>
+                <div style="font-size:11.5px;color:var(--muted);">원단 의심 +16.6%p · 구매신뢰 -71% 하락 발생 시</div>
+                <div style="font-weight:800;color:var(--charcoal);">→</div>
+                <div style="font-size:11.8px;line-height:1.45;"><span class="lime">THEN · C안 원단 접사</span><br/>AI 표기 옆 <b>실물 원단 클로즈업 스와이프</b> 고정 배치로 불신(59.8%→40%대) 방어 검증.</div>
               </div>
 
-              <div class="ifthen-row hi">
-                <div>
-                  <span class="tag-chip red" style="font-size:9.5px;padding:2px 7px;">IF ② 소재 문제</span>
-                  <div style="font-size:12px;font-weight:800;margin-top:4px;">스웨이드·모헤어 구매신뢰 2.2% 붕괴</div>
-                  <div style="font-size:10.5px;color:#A1A1AA;">질감 민감 원단에서 반품·이탈 위험</div>
-                </div>
-                <div class="disp" style="font-size:18px;color:#F87171;text-align:center;">→</div>
-                <div>
-                  <div style="font-size:11.5px;font-weight:800;color:#FFF;">THEN · 소재별 하이브리드 촬영 가이드</div>
-                  <div style="font-size:10.8px;color:#D4D4D8;margin-top:2px;"><b>매트 기본템</b>은 AI 모델로 비용 절감 / <b>질감·기모 소재</b>는 실사 모델 또는 3초 드레이프 영상 필수.</div>
-                </div>
+              <div class="q-row">
+                <div><span class="red-tag">IF ② 소재 문제</span><div style="font-size:11.5px;font-weight:800;margin-top:4px;">질감 소재 구매 붕괴</div></div>
+                <div style="font-size:11.5px;color:var(--muted);">스웨이드·모헤어 신뢰 2.2% · 반품 리스크 확대 시</div>
+                <div style="font-weight:800;color:var(--charcoal);">→</div>
+                <div style="font-size:11.8px;line-height:1.45;"><span class="lime">THEN · 하이브리드 촬영</span><br/><b>매트 기본템</b>만 AI 모델로 비용 절감 / <b>기모·스웨이드·퍼</b>는 실사 모델·3초 드레이프 영상 필수.</div>
               </div>
 
-              <div class="ifthen-row">
-                <div>
-                  <span class="tag-chip" style="font-size:9.5px;padding:2px 7px;">IF ③ 운영 리스크</span>
-                  <div style="font-size:12px;font-weight:800;margin-top:4px;">AI 미표기 강행 시 오인 구매·반품 급증</div>
-                  <div style="font-size:10.5px;color:#A1A1AA;">실사 22.1% 오인(‘AI 의심병’) 확산</div>
-                </div>
-                <div class="disp" style="font-size:18px;color:#A1A1AA;text-align:center;">→</div>
-                <div>
-                  <div style="font-size:11.5px;font-weight:800;color:#FFF;">THEN · 투명 표기 + 실측·혼용률 UI 강화</div>
-                  <div style="font-size:10.8px;color:#D4D4D8;margin-top:2px;">숨기기 대신 AI 표기와 함께 <b>혼용률·두께감·비침·신축성 실측표</b> 상단 배치로 반품 비용 절감.</div>
-                </div>
+              <div class="q-row">
+                <div><span class="char-pill" style="padding:2px 8px;font-size:10px;">IF ③ 운영 리스크</span><div style="font-size:11.5px;font-weight:800;margin-top:4px;">미표기 시 오인 반품</div></div>
+                <div style="font-size:11.5px;color:var(--muted);">실사 22.1% 오인(‘AI 의심병’) 및 기대 괴리 확산 시</div>
+                <div style="font-weight:800;color:var(--charcoal);">→</div>
+                <div style="font-size:11.8px;line-height:1.45;"><span class="lime">THEN · 실측·혼용률 UI</span><br/>숨기기 대신 투명 표기 + <b>혼용률·두께·비침·신축성 실측표</b> 상단 배치로 반품 비용 절감.</div>
               </div>
 
-              <div class="ifthen-row">
-                <div>
-                  <span class="tag-chip" style="font-size:9.5px;padding:2px 7px;">IF ④ 퍼널 병목</span>
-                  <div style="font-size:12px;font-weight:800;margin-top:4px;">랜딩 이탈 28.8% · 공유 리텐션 2.2%</div>
-                  <div style="font-size:10.5px;color:#A1A1AA;">초기 진입 장벽 및 바이럴 동력 부족</div>
-                </div>
-                <div class="disp" style="font-size:18px;color:#A1A1AA;text-align:center;">→</div>
-                <div>
-                  <div style="font-size:11.5px;font-weight:800;color:#FFF;">THEN · 1문항 즉시 체험 + 공유 인센티브</div>
-                  <div style="font-size:10.8px;color:#D4D4D8;margin-top:2px;">첫 화면 1장 즉시 클릭 도입 + 결과 화면 <b>‘상위 % 감별사’ 원클릭 비교 카드</b>로 재유입 개선.</div>
-                </div>
+              <div class="q-row">
+                <div><span class="char-pill" style="padding:2px 8px;font-size:10px;">IF ④ 퍼널 병목</span><div style="font-size:11.5px;font-weight:800;margin-top:4px;">이탈 28.8% · 공유 2.2%</div></div>
+                <div style="font-size:11.5px;color:var(--muted);">초기 진입 장벽 및 자발적 확산 동력 저조 시</div>
+                <div style="font-weight:800;color:var(--charcoal);">→</div>
+                <div style="font-size:11.8px;line-height:1.45;"><span class="lime">THEN · 즉시체험·공유카드</span><br/>첫 화면 1문항 즉시 클릭 도입 + <b>‘상위 % 감별사’ 원클릭 비교 카드</b>로 바이럴 재유입 확대.</div>
               </div>
             </div>
 
             <!-- Right: Variant C Real Fabric Macro Swatches -->
-            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-              <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#A1A1AA;">
-                ✦ VARIANT C 시안 · AI 착용 컷 + 실물 원단 접사
-              </div>
-              <div style="position:relative;border:1px solid #3F3F46;flex:1;overflow:hidden;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><span class="lime">VARIANT C 시안 · 실물 원단 접사 병치</span></div>
+              <div style="position:relative;flex:1;overflow:hidden;border:1px solid var(--charcoal);">
                 <img src="assets/macro_suede_shearling.jpg" alt="스웨이드 접사" style="width:100%;height:100%;object-fit:cover;" />
-                <span style="position:absolute;bottom:8px;left:8px;background:rgba(10,10,10,0.88);color:#FFF;font-size:10.5px;font-weight:700;padding:4px 9px;border:1px solid #52525B;">실물 원단 접사 · 스웨이드/시어링 결</span>
+                <span class="char-pill" style="position:absolute;bottom:8px;left:8px;font-size:10px;">실물 접사 · 스웨이드/시어링 결</span>
               </div>
-              <div style="position:relative;border:1px solid #3F3F46;flex:1;overflow:hidden;">
+              <div style="position:relative;flex:1;overflow:hidden;border:1px solid var(--charcoal);">
                 <img src="assets/macro_mohair_knit.jpg" alt="모헤어 접사" style="width:100%;height:100%;object-fit:cover;" />
-                <span style="position:absolute;bottom:8px;left:8px;background:rgba(10,10,10,0.88);color:#FFF;font-size:10.5px;font-weight:700;padding:4px 9px;border:1px solid #52525B;">실물 원단 접사 · 모헤어 기모 밀도</span>
+                <span class="char-pill" style="position:absolute;bottom:8px;left:8px;font-size:10px;">실물 접사 · 모헤어 기모 밀도</span>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="edge-bottom">
-          <span>DECISION-ORIENTED DATA ANALYSIS · CONTINGENCY PLAYBOOK</span>
-          <span>NEXT STEP: VARIANT C</span>
-        </div>
+        <div class="v-foot"><span>12 / 13</span><span>REAL OR AI? · DATA LITERACY 2026</span></div>
       </section>
 
-      <!-- ==================== SLIDE 13: REFERENCES & END. ==================== -->
-      <section class="slide" data-slide="13">
-        <div class="edge-top">
-          <span>12 · REFERENCES &amp; APPENDIX</span>
-          <span>DATA SOURCES · METHODOLOGY · LIVE LINKS</span>
-          <span>13 / 13</span>
-        </div>
-        <div class="edge-right-vert">REFERENCES · END.</div>
-
-        <div class="body-pad" style="justify-content:space-between;">
-          <div class="head-row anim d1" style="margin-bottom:10px;">
-            <div>
-              <div class="overlap-title"><span class="top-w">REFERENCES</span><span class="bot-w">&amp; END.</span></div>
-              <div class="kr-lead">연구에 활용된 공개 데이터셋, 실시간 수집 인프라, 자극물 보정 기준 및 통계 도구 정리</div>
+      <!-- ==================== SLIDE 13: REFERENCES & CLOSING (CHARCOAL MAISON DU VALLON FINALE) ==================== -->
+      <section class="slide dark" data-slide="13">
+        <div class="cover-body" style="padding:44px 72px 22px;">
+          <div class="anim d1">
+            <div class="cover-kicker" style="color:var(--lime);">12 · REFERENCES &amp; DATA SOURCES</div>
+            <div style="font-size:32px;font-weight:800;color:#FFF;margin-top:10px;letter-spacing:-0.02em;">
+              참고자료 및 연구 출처 정리
             </div>
-            <svg class="slash-icon" viewBox="0 0 64 52" fill="none">
-              <rect x="26" y="4" width="10" height="44" rx="5" transform="rotate(34 26 4)" stroke="#0A0A0A" stroke-width="1.4"/>
-              <rect x="44" y="4" width="10" height="44" rx="5" transform="rotate(34 44 4)" stroke="#DC2626" stroke-width="1.4"/>
-            </svg>
           </div>
 
-          <div class="anim d2" style="display:grid;grid-template-columns:1.55fr 0.75fr;gap:20px;flex:1;min-height:0;">
-            <ul class="ref-list">
-              <li class="ref-item">
-                <span class="num-dot">01</span>
-                <div style="font-size:12px;line-height:1.5;">
-                  <b>거시 공개 데이터 (Kaggle)</b><br/>
-                  Nicapotato (2018), <i>Women's E-Commerce Clothing Reviews</i> (N=23,486 / 유효 텍스트 22,641건).<br/>
-                  <span style="color:var(--gray-mid);font-size:11px;">https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews</span>
-                </div>
-              </li>
-              <li class="ref-item">
-                <span class="num-dot">02</span>
-                <div style="font-size:12px;line-height:1.5;">
-                  <b>1차 실시간 실험 데이터 (자체 제작 웹 A/B 테스트)</b><br/>
-                  GitHub Pages + Supabase Free Tier (`public.ai_model_events`, 익명 RLS 적재, 2026.12.16 수집).<br/>
-                  <span style="color:var(--gray-mid);font-size:11px;">유입 66명 · Part 1 47명(281건) · 최종 완료 45명(A 22명 vs B 23명 · 180건) · 총 573건 이벤트</span>
-                </div>
-              </li>
-              <li class="ref-item">
-                <span class="num-dot">03</span>
-                <div style="font-size:12px;line-height:1.5;">
-                  <b>실험 자극물 출처 및 화질 균일화 기준</b><br/>
-                  실사 모델 3종(국내 20대 패션 브랜드 공개 룩북 1000px 원본) + AI 생성 모델 7종(20대 겨울 의류).<br/>
-                  <span style="color:var(--gray-mid);font-size:11px;">전 자극물 Python Pillow로 768×768 정방형 · JPEG Q85 · 광학 선명도 균일 보정(화질 교란 통제)</span>
-                </div>
-              </li>
-              <li class="ref-item">
-                <span class="num-dot">04</span>
-                <div style="font-size:12px;line-height:1.5;">
-                  <b>데이터 분석 · 시각화 · 방법론 검증 도구</b><br/>
-                  Python 3.9 (`pandas`, `numpy`, `matplotlib`), Two-Proportion Z-test, Welch's t-test, Z-score vs IQR 이상치 분석, AI Methodology Devil's Advocate Critic.
-                </div>
-              </li>
-            </ul>
+          <div class="anim d2" style="display:grid;grid-template-columns:1.5fr 0.7fr;gap:36px;margin:20px 0;">
+            <div style="display:flex;flex-direction:column;gap:15px;font-size:13px;line-height:1.6;color:#E5E7EB;">
+              <div style="border-left:2px solid var(--lime);padding-left:14px;">
+                <b style="color:#FFF;">01. 거시 공개 데이터 (Kaggle)</b><br/>
+                Nicapotato (2018), <i>Women's E-Commerce Clothing Reviews</i> (N=23,486 / 유효 텍스트 22,641건)<br/>
+                <span style="color:#9CA3AF;font-size:11.5px;">https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews</span>
+              </div>
+              <div style="border-left:2px solid var(--lime);padding-left:14px;">
+                <b style="color:#FFF;">02. 1차 실시간 웹 A/B 실험 데이터 (자체 구축)</b><br/>
+                GitHub Pages + Supabase PostgreSQL RLS (`public.ai_model_events`, 2026.12.16 수집)<br/>
+                <span style="color:#9CA3AF;font-size:11.5px;">총 유입 66명 · Part 1 47명(281건) · 최종 완료 45명(A 22 vs B 23 · 180건) · 총 573건 로그</span>
+              </div>
+              <div style="border-left:2px solid #737373;padding-left:14px;">
+                <b style="color:#FFF;">03. 실험 자극물 출처 및 화질 통제 기준</b><br/>
+                국내 20대 패션 브랜드 공개 룩북 1000px 실사 3종 + 20대 겨울 의류 AI 모델 7종<br/>
+                <span style="color:#9CA3AF;font-size:11.5px;">Python Pillow 768×768 정방형 · JPEG Q85 · 광학 선명도 균일화 보정</span>
+              </div>
+              <div style="border-left:2px solid #737373;padding-left:14px;">
+                <b style="color:#FFF;">04. 분석·통계·방법론 검증 도구</b><br/>
+                Python 3.9 (`pandas`, `numpy`, `matplotlib`), Two-Proportion Z-test, Welch's t-test, Z-score vs IQR 이상치 검증, AI Methodology Devil's Advocate Critic
+              </div>
+            </div>
 
-            <!-- Right: Clean Architectural END. Card + Live QR -->
-            <div style="background:var(--black);color:#FFF;padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;">
               <div>
-                <div style="font-size:10px;font-weight:800;letter-spacing:0.16em;color:#A1A1AA;">LIVE WEB EXPERIMENT</div>
-                <div style="margin-top:12px;background:#FFF;padding:10px;display:inline-block;">
-                  <img src="assets/real_or_ai_qr.png" alt="Live Survey QR" style="width:128px;height:128px;display:block;" />
+                <div style="background:#FFF;padding:8px;display:inline-block;">
+                  <img src="assets/real_or_ai_qr.png" alt="Live Survey QR" style="width:118px;height:118px;display:block;" />
                 </div>
-                <div style="font-size:11px;color:#D4D4D8;margin-top:10px;line-height:1.5;word-break:break-all;">
-                  <b>설문 웹앱</b><br/>
-                  nari5204-source.github.io/real-or-ai-fashion-test<br/><br/>
-                  <b>발표 슬라이드</b><br/>
-                  nari5204-source.github.io/real-or-ai-fashion-deck
+                <div style="font-size:11px;color:#9CA3AF;margin-top:8px;line-height:1.5;">
+                  실시간 설문 웹앱<br/>
+                  <span style="color:#FFF;">nari5204-source.github.io/real-or-ai-fashion-test</span>
                 </div>
               </div>
 
-              <div style="border-top:1px solid #27272A;padding-top:14px;">
-                <div class="disp" style="font-size:70px;font-weight:700;line-height:0.85;color:#FFF;">END<span style="color:var(--red);">.</span></div>
-                <div style="font-size:11.5px;color:#A1A1AA;margin-top:8px;">경청해 주셔서 감사합니다 · Q&amp;A</div>
-              </div>
+              <!-- Matching Architectural Blueprint SVG at bottom-right -->
+              <svg width="210" height="104" viewBox="0 0 290 145" fill="none" style="opacity:0.7;">
+                <rect x="8" y="16" width="274" height="122" stroke="#D4D4D4" stroke-width="1"/>
+                <line x1="98" y1="16" x2="98" y2="138" stroke="#D4D4D4" stroke-width="0.9"/>
+                <line x1="196" y1="16" x2="196" y2="138" stroke="#D4D4D4" stroke-width="0.9"/>
+                <path d="M126 32 L147 26 L168 32 L180 54 L170 60 L166 48 L166 124 L128 124 L128 48 L124 60 L114 54 Z" stroke="#FFFFFF" stroke-width="1.1"/>
+                <circle cx="52" cy="80" r="24" stroke="#C8F550" stroke-width="1.1"/>
+                <rect x="218" y="88" width="12" height="34" stroke="#9CA3AF" stroke-width="0.9"/>
+                <rect x="236" y="64" width="12" height="58" stroke="#C8F550" stroke-width="1.2"/>
+                <rect x="254" y="44" width="12" height="78" stroke="#FFFFFF" stroke-width="1"/>
+              </svg>
             </div>
           </div>
-        </div>
 
-        <div class="edge-bottom">
-          <span>ALL DATA, CODE &amp; LIVE SURVEY REPRODUCIBLE ON GITHUB PAGES</span>
-          <span>THANK YOU · 13 / 13</span>
+          <div class="anim d3" style="font-size:14px;font-weight:700;color:#FFF;">
+            경청해 주셔서 감사합니다. <span style="color:var(--lime);margin-left:8px;">Q&amp;A</span>
+          </div>
+        </div>
+        <div class="v-foot">
+          <span>13 / 13 · THANK YOU</span>
+          <span>REAL OR AI? · DATA LITERACY 2026</span>
         </div>
       </section>
     </div>
